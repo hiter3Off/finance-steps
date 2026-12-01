@@ -34,6 +34,16 @@ p{margin:0 0 12px}
 .line{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:10px 0 24px}
 .line i{display:block;height:100%;background:var(--acc);border-radius:3px;transition:width .5s}
 
+.hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none;margin-left:auto}
+.lang button{border:0;background:none;color:var(--hint);font:inherit;font-size:13px;font-weight:650;padding:5px 10px;cursor:pointer}
+.lang button.on{background:var(--acc);color:var(--acc-ink)}
+.lang button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.tabs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin:18px 0 0;gap:4px}
+.tab{flex:1;border:0;background:none;color:var(--hint);font:inherit;font-weight:600;padding:10px;border-radius:9px;cursor:pointer}
+.tab.on{background:var(--acc);color:var(--acc-ink)}
+.tab:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tabs+.kpis{margin-top:14px}
 /* список курса */
 .sec{font-size:13px;color:var(--hint);margin:0 0 8px}
 .rows{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:16px}
@@ -104,10 +114,34 @@ p{margin:0 0 12px}
 <div id="app"></div>
 <script>
 /* ===== УРОКИ: добавляй новые сюда ===== */
-var LESSONS=[
+var BASIC=[
+{id:"ale1",en:"Assets, liabilities, equity",ru:"Активы, обязательства, капитал",
+ def:"Актив: то, чем компания владеет и что приносит выгоду. Обязательство: то, что компания должна. Капитал: доля владельцев. Всегда верно: Активы = Обязательства + Капитал.",
+ tape:"Касса, счёт и склад:        300 млн сум  → активы\nДолги банку и поставщикам:  120 млн сум  → обязательства\nКапитал = 300 − 120 = 180 млн сум",
+ qs:[
+ {id:"ale1a",q:"Что из этого является активом компании?",o:["Склад с готовой продукцией","Заём в банке","Долг поставщику","Налог к уплате"],a:0,why:"Склад принадлежит компании и принесёт выгоду при продаже. Остальные варианты это обязательства."},
+ {id:"ale1b",q:"Активы 500 млн сум, обязательства 200 млн сум. Чему равен капитал?",o:["700 млн","300 млн","200 млн","100 млн"],a:1,why:"Капитал = Активы − Обязательства = 500 − 200 = 300 млн."},
+ {id:"ale1c",q:"Какая формула верна?",o:["Активы = Обязательства + Капитал","Капитал = Активы + Обязательства","Обязательства = Активы + Капитал"],a:0,why:"Это основное балансовое уравнение: всё, что есть у компании, профинансировано долгом или деньгами владельцев."}
+ ]},
+{id:"rev1",en:"Revenue and expenses",ru:"Доходы и расходы",
+ def:"Выручка: сколько компания заработала от продаж. Расходы: сколько она потратила, чтобы эту выручку получить. Прибыль = Выручка − Расходы.",
+ tape:"Продали 1 000 пачек по 10 000 сум:  выручка 10 млн\nРасходы за период:                          8,2 млн\nПрибыль = 10 − 8,2 = 1,8 млн сум",
+ qs:[
+ {id:"rev1a",q:"Выручка 40 млн сум, расходы 33 млн сум. Какая прибыль?",o:["73 млн","33 млн","7 млн","13 млн"],a:2,why:"40 − 33 = 7 млн."},
+ {id:"rev1b",q:"Что из этого является расходом?",o:["Выручка от продаж","Зарплата сотрудников","Кредит, полученный от банка","Взнос владельца"],a:1,why:"Зарплата это затраты на ведение бизнеса. Кредит и взнос владельца это источники денег, а не расходы."},
+ {id:"rev1c",q:"Выручка 10 млн сум, расходы 12 млн сум. Что получилось?",o:["Прибыль 2 млн","Убыток 2 млн","Прибыль 22 млн","Ноль"],a:1,why:"10 − 12 = −2 млн, это убыток."}
+ ]},
+{id:"prof1",en:"Gross, operating, net profit",ru:"Виды прибыли",
+ def:"Валовая = выручка − себестоимость. Операционная = валовая − операционные расходы. Чистая = операционная − проценты и налог.",
+ tape:"Выручка                      100 млн\nСебестоимость               −60 млн\nВаловая прибыль              40 млн\nОперационные расходы        −25 млн\nОперационная прибыль         15 млн\nПроценты и налог             −7 млн\nЧистая прибыль                8 млн",
+ qs:[
+ {id:"prof1a",q:"Выручка 100 млн, себестоимость 60 млн. Чему равна валовая прибыль?",o:["160 млн","40 млн","60 млн","100 млн"],a:1,why:"100 − 60 = 40 млн."},
+ {id:"prof1b",q:"Валовая прибыль 40 млн, операционные расходы 25 млн. Чему равна операционная прибыль?",o:["65 млн","25 млн","15 млн","40 млн"],a:2,why:"40 − 25 = 15 млн."},
+ {id:"prof1c",q:"Операционная прибыль 15 млн, проценты 5 млн, налог 2 млн. Чему равна чистая прибыль?",o:["8 млн","10 млн","13 млн","22 млн"],a:0,why:"15 − 5 − 2 = 8 млн."}
+ ]},
 {id:"gross-margin",en:"Gross margin",ru:"Валовая маржа",
  def:"Доля выручки, которая остаётся после себестоимости товара.",
- tape:"Пачка чипсов: цена магазину 10 000 сум, себестоимость 6 500 сум.\n\nВаловая прибыль   10 000 − 6 500 = 3 500 сум\nВаловая маржа     3 500 / 10 000 = 35%",
+ tape:"Пачка чипсов: цена магазину 10 000 сум, себестоимость 6 500 сум.\nВаловая прибыль = 10 000 − 6 500 = 3 500 сум\nВаловая маржа   = 3 500 / 10 000 = 35%",
  qs:[
  {id:"gm1",q:"Цена 10 000 сум, себестоимость 7 000 сум. Какая валовая маржа?",o:["25%","30%","35%","70%"],a:1,why:"(10 000 − 7 000) / 10 000 = 30%."},
  {id:"gm2",q:"Цена 12 000 сум, себестоимость 9 000 сум. Сколько валовой прибыли с одной пачки?",o:["2 000 сум","3 000 сум","4 000 сум","21 000 сум"],a:1,why:"12 000 − 9 000 = 3 000 сум."},
@@ -115,17 +149,109 @@ var LESSONS=[
  ]},
 {id:"liquidity",en:"Liquidity",ru:"Ликвидность",
  def:"Насколько быстро актив можно превратить в деньги без потери цены.",
- tape:"Деньги на счёте        10 млн сум   доступны сразу\nСклад чипсов          200 млн сум   сначала нужно продать\n\nВывод: деньги ликвиднее склада.",
+ tape:"Деньги на счёте: 10 млн сум → доступны сразу.\nСклад чипсов на 200 млн сум → сначала нужно продать.\nВывод: деньги ликвиднее склада.",
  qs:[
  {id:"lq1",q:"Что ликвиднее?",o:["Склад с товаром","Деньги на счёте","Оборудование"],a:1,why:"Деньги уже деньги, их не нужно продавать."},
  {id:"lq2",q:"Как по-английски «ликвидность»?",o:["Liability","Liquidity","Equity","Margin"],a:1,why:"Liquidity. Не путай с Liability, это обязательство."},
  {id:"lq3",q:"Через неделю нужно заплатить поставщику 50 млн сум. На счёте 10 млн, на складе товара на 200 млн. В чём проблема?",o:["Слишком много денег","Нехватка ликвидности","Низкая маржа"],a:1,why:"Активов много, но быстро в деньги они не превращаются."}
  ]}
 ];
+var DIP=[
+{id:"ias1",en:"IAS 1 Presentation",ru:"Представление отчётности",
+ def:"Стандарт о том, как показывать отчётность: что в комплекте и как делить на краткосрочное и долгосрочное. Компания считается действующей (going concern), если нет намерения ликвидироваться.",
+ tape:"Заём банку 100 млн сум.\nК уплате в течение 12 месяцев:  30 млн  → краткосрочное\nК уплате позже:                 70 млн  → долгосрочное",
+ qs:[
+ {id:"ias1a",q:"Какой отчёт показывает финансовое положение компании на конкретную дату?",o:["Statement of financial position","Statement of cash flows","Statement of changes in equity","Statement of profit or loss"],a:0,why:"Это отчёт о финансовом положении (баланс): активы, обязательства и капитал на дату."},
+ {id:"ias1b",q:"Заём 100 млн сум, из них 30 млн нужно вернуть в течение 12 месяцев. Сколько показать как краткосрочное обязательство?",o:["100 млн","70 млн","30 млн","0"],a:2,why:"Краткосрочной считается часть, подлежащая погашению в течение 12 месяцев: 30 млн."},
+ {id:"ias1c",q:"Какое допущение лежит в основе составления отчётности по IAS 1?",o:["Going concern","Cash basis","Liquidation basis"],a:0,why:"Going concern: компания продолжит деятельность, если нет намерения или необходимости ликвидироваться."}
+ ]},
+{id:"ias2",en:"IAS 2 Inventories",ru:"Запасы",
+ def:"Запасы оцениваются по меньшему из двух значений: себестоимость или чистая возможная цена продажи (NRV). NRV = цена продажи минус расходы на продажу.",
+ tape:"Пачка чипсов: себестоимость 6 500 сум.\nЦена упала до 6 000, расходы на продажу 500.\nNRV = 6 000 − 500 = 5 500\n5 500 < 6 500 → запас показываем по 5 500 (убыток 1 000 на пачку)",
+ qs:[
+ {id:"ias2a",q:"По какой стоимости оцениваются запасы по IAS 2?",o:["По меньшему из себестоимости и NRV","По большему из себестоимости и NRV","Только по рыночной цене","Только по себестоимости"],a:0,why:"Lower of cost and NRV: запасы не показывают выше суммы, которую реально можно получить."},
+ {id:"ias2b",q:"Себестоимость 8 000 сум, цена продажи 9 000 сум, расходы на продажу 1 500 сум. Чему равна NRV?",o:["9 000","8 000","7 500","10 500"],a:2,why:"NRV = 9 000 − 1 500 = 7 500. Это меньше себестоимости 8 000, значит запас списываем до 7 500."},
+ {id:"ias2c",q:"Какой метод оценки выбытия запасов запрещён IAS 2?",o:["FIFO","Средневзвешенная стоимость","LIFO"],a:2,why:"IAS 2 разрешает FIFO и средневзвешенную, LIFO запрещён."}
+ ]},
+{id:"ias16",en:"IAS 16 PPE",ru:"Основные средства",
+ def:"Основное средство признаётся по первоначальной стоимости, затем амортизируется. Линейный метод: (стоимость − ликвидационная стоимость) / срок полезного использования.",
+ tape:"Линия фасовки: 120 млн сум, ликвидационная стоимость 20 млн, срок 5 лет.\nАмортизация в год = (120 − 20) / 5 = 20 млн\nБалансовая стоимость через 2 года = 120 − 2 × 20 = 80 млн",
+ qs:[
+ {id:"ias16a",q:"Стоимость 90 млн сум, ликвидационная 10 млн, срок 8 лет. Годовая линейная амортизация?",o:["10 млн","11,25 млн","12 млн","8 млн"],a:0,why:"(90 − 10) / 8 = 10 млн в год."},
+ {id:"ias16b",q:"Оборудование куплено за 120 млн, амортизация 20 млн в год. Какая балансовая стоимость через 3 года?",o:["100 млн","80 млн","60 млн","40 млн"],a:2,why:"120 − 3 × 20 = 60 млн."},
+ {id:"ias16c",q:"Что включается в первоначальную стоимость оборудования?",o:["Только цена по счёту","Цена, доставка и монтаж","Цена и обучение персонала","Цена и административные расходы"],a:1,why:"Включаются затраты, прямо связанные с приведением актива в рабочее состояние: цена, доставка, монтаж. Обучение персонала и административные расходы не включаются."}
+ ]},
+{id:"ias36",en:"IAS 36 Impairment",ru:"Обесценение активов",
+ def:"Убыток от обесценения возникает, когда балансовая стоимость выше возмещаемой суммы. Возмещаемая сумма = большее из справедливой стоимости за вычетом затрат на выбытие (FVLCD) и ценности использования (VIU).",
+ tape:"Балансовая стоимость 80 млн.\nFVLCD = 55 млн, VIU = 62 млн\nВозмещаемая сумма = большее = 62 млн\nУбыток от обесценения = 80 − 62 = 18 млн",
+ qs:[
+ {id:"ias36a",q:"Что такое возмещаемая сумма (recoverable amount)?",o:["Большее из FVLCD и VIU","Меньшее из FVLCD и VIU","Всегда VIU","Балансовая стоимость минус амортизация"],a:0,why:"Возмещаемая сумма: большее из справедливой стоимости за вычетом затрат на выбытие и ценности использования."},
+ {id:"ias36b",q:"Балансовая стоимость 100 млн, FVLCD 70 млн, VIU 85 млн. Чему равен убыток от обесценения?",o:["30 млн","15 млн","0","45 млн"],a:1,why:"Возмещаемая сумма = большее из 70 и 85 = 85. Убыток = 100 − 85 = 15 млн."},
+ {id:"ias36c",q:"Балансовая стоимость 50 млн, возмещаемая сумма 60 млн. Какой убыток признать?",o:["10 млн","Отрицательный убыток 10 млн","Убыток не признаётся"],a:2,why:"Возмещаемая сумма выше балансовой стоимости, значит обесценения нет."}
+ ]},
+{id:"ifrs15",en:"IFRS 15 Revenue",ru:"Выручка",
+ def:"Выручка признаётся, когда контроль над товаром или услугой переходит к покупателю, в сумме, на которую компания ожидает право. Модель из 5 шагов: договор, обязанности, цена сделки, распределение цены, признание.",
+ tape:"Договор: 1 000 пачек по 10 000 сум = 10 млн.\nСкидка за объём 5% → цена сделки = 10 млн × 0,95 = 9,5 млн.\nВыручка 9,5 млн признаётся при передаче товара магазину.",
+ qs:[
+ {id:"ifrs15a",q:"Сколько шагов в модели признания выручки по IFRS 15?",o:["3","4","5","6"],a:2,why:"Пять шагов: договор, обязанности к исполнению, цена сделки, распределение цены, признание выручки."},
+ {id:"ifrs15b",q:"Продали 2 000 пачек по 10 000 сум со скидкой 10%. Чему равна цена сделки?",o:["20 млн","18 млн","2 млн","22 млн"],a:1,why:"20 млн × (1 − 0,10) = 18 млн."},
+ {id:"ifrs15c",q:"Когда компания признаёт выручку?",o:["При подписании договора","При получении оплаты","При передаче контроля покупателю"],a:2,why:"Выручка признаётся, когда выполнена обязанность: контроль перешёл к покупателю, независимо от момента оплаты."}
+ ]}
+];
+var TRACKS={basics:{name:"С нуля",L:BASIC},dipifr:{name:"DipIFR",L:DIP}};
+var LESSONS=BASIC.concat(DIP);
+var UZ={
+"ale1":{ru:"Aktivlar, majburiyatlar, kapital",def:"Aktiv: kompaniya egalik qiladigan va foyda keltiradigan narsa. Majburiyat: kompaniya qarzdor bo‘lgan narsa. Kapital: egalarning ulushi. Doim to‘g‘ri: Aktivlar = Majburiyatlar + Kapital.",tape:"Kassa, hisob raqami va ombor:      300 mln so‘m  → aktivlar\nBank va yetkazib beruvchilarga qarz: 120 mln so‘m  → majburiyatlar\nKapital = 300 − 120 = 180 mln so‘m"},
+"rev1":{ru:"Daromad va xarajatlar",def:"Tushum: kompaniya sotuvdan qancha ishlab topgani. Xarajatlar: shu tushumni olish uchun qancha sarflagani. Foyda = Tushum − Xarajatlar.",tape:"1 000 qadoq 10 000 so‘mdan sotildi:  tushum 10 mln\nDavr xarajatlari:                              8,2 mln\nFoyda = 10 − 8,2 = 1,8 mln so‘m"},
+"prof1":{ru:"Foyda turlari",def:"Yalpi = tushum − tannarx. Operatsion = yalpi − operatsion xarajatlar. Sof = operatsion − foizlar va soliq.",tape:"Tushum                          100 mln\nTannarx                         −60 mln\nYalpi foyda                      40 mln\nOperatsion xarajatlar           −25 mln\nOperatsion foyda                 15 mln\nFoizlar va soliq                 −7 mln\nSof foyda                         8 mln"},
+"gross-margin":{ru:"Yalpi marja",def:"Tannarxdan keyin tushumning qancha qismi qolishi.",tape:"Chips qadoqi: do‘konga narxi 10 000 so‘m, tannarxi 6 500 so‘m.\nYalpi foyda = 10 000 − 6 500 = 3 500 so‘m\nYalpi marja = 3 500 / 10 000 = 35%"},
+"liquidity":{ru:"Likvidlik",def:"Aktivni narxini yo‘qotmasdan qanchalik tez pulga aylantirish mumkinligi.",tape:"Hisobdagi pul: 10 mln so‘m → darhol mavjud.\nChips ombori 200 mln so‘m → avval sotish kerak.\nXulosa: pul ombordan likvidroq."},
+"ias1":{ru:"Hisobotni taqdim etish",def:"Hisobot qanday ko‘rsatilishi haqidagi standart: to‘plamda nimalar bor va qisqa hamda uzoq muddatliga qanday bo‘linadi. Tugatish niyati bo‘lmasa, kompaniya faoliyat yuritayotgan (going concern) hisoblanadi.",tape:"Bankdan qarz 100 mln so‘m.\n12 oy ichida to‘lanadi:  30 mln  → qisqa muddatli\nKeyin to‘lanadi:             70 mln  → uzoq muddatli"},
+"ias2":{ru:"Zaxiralar",def:"Zaxiralar ikki qiymatdan kichigi bo‘yicha baholanadi: tannarx yoki sof sotish qiymati (NRV). NRV = sotish narxi minus sotish xarajatlari.",tape:"Chips qadoqi: tannarxi 6 500 so‘m.\nNarx 6 000 ga tushdi, sotish xarajatlari 500.\nNRV = 6 000 − 500 = 5 500\n5 500 < 6 500 → zaxira 5 500 bo‘yicha ko‘rsatiladi (qadoqqa 1 000 zarar)"},
+"ias16":{ru:"Asosiy vositalar",def:"Asosiy vosita dastlabki qiymat bo‘yicha tan olinadi, keyin amortizatsiya qilinadi. To‘g‘ri chiziqli usul: (qiymat − tugatish qiymati) / foydali xizmat muddati.",tape:"Qadoqlash liniyasi: 120 mln so‘m, tugatish qiymati 20 mln, muddati 5 yil.\nYillik amortizatsiya = (120 − 20) / 5 = 20 mln\n2 yildan keyingi balans qiymati = 120 − 2 × 20 = 80 mln"},
+"ias36":{ru:"Aktivlar qadrsizlanishi",def:"Balans qiymati qoplanadigan summadan yuqori bo‘lganda qadrsizlanish zarari yuzaga keladi. Qoplanadigan summa = sotish xarajatlari chegirilgan adolatli qiymat (FVLCD) va foydalanish qiymati (VIU) dan kattasi.",tape:"Balans qiymati 80 mln.\nFVLCD = 55 mln, VIU = 62 mln\nQoplanadigan summa = kattasi = 62 mln\nQadrsizlanish zarari = 80 − 62 = 18 mln"},
+"ifrs15":{ru:"Tushum",def:"Tovar yoki xizmat ustidan nazorat xaridorga o‘tganda, kompaniya olishga haqli summada tushum tan olinadi. 5 bosqichli model: shartnoma, majburiyatlar, bitim narxi, narxni taqsimlash, tan olish.",tape:"Shartnoma: 1 000 qadoq 10 000 so‘mdan = 10 mln.\nHajm uchun chegirma 5% → bitim narxi = 10 mln × 0,95 = 9,5 mln.\n9,5 mln tushum tovar do‘konga topshirilganda tan olinadi."}
+};
+var UZQ={
+"ale1a":{q:"Quyidagilardan qaysi biri kompaniyaning aktividir?",o:["Tayyor mahsulot ombori","Bankdan olingan qarz","Yetkazib beruvchiga qarz","To‘lanishi kerak bo‘lgan soliq"],why:"Ombor kompaniyaga tegishli va sotilganda foyda keltiradi. Qolgan variantlar majburiyatlardir."},
+"ale1b":{q:"Aktivlar 500 mln so‘m, majburiyatlar 200 mln so‘m. Kapital nimaga teng?",o:["700 mln","300 mln","200 mln","100 mln"],why:"Kapital = Aktivlar − Majburiyatlar = 500 − 200 = 300 mln."},
+"ale1c":{q:"Qaysi formula to‘g‘ri?",o:["Aktivlar = Majburiyatlar + Kapital","Kapital = Aktivlar + Majburiyatlar","Majburiyatlar = Aktivlar + Kapital"],why:"Bu asosiy balans tenglamasi: kompaniyadagi hamma narsa qarz yoki egalarning puli hisobidan moliyalashtirilgan."},
+"rev1a":{q:"Tushum 40 mln so‘m, xarajatlar 33 mln so‘m. Foyda qancha?",o:["73 mln","33 mln","7 mln","13 mln"],why:"40 − 33 = 7 mln."},
+"rev1b":{q:"Quyidagilardan qaysi biri xarajat?",o:["Sotuvdan tushum","Xodimlar maoshi","Bankdan olingan kredit","Egasining qo‘shgan hissasi"],why:"Maosh biznesni yuritish xarajatidir. Kredit va egasining hissasi pul manbalari, xarajat emas."},
+"rev1c":{q:"Tushum 10 mln so‘m, xarajatlar 12 mln so‘m. Natija qanday?",o:["2 mln foyda","2 mln zarar","22 mln foyda","Nol"],why:"10 − 12 = −2 mln, bu zarar."},
+"prof1a":{q:"Tushum 100 mln, tannarx 60 mln. Yalpi foyda nimaga teng?",o:["160 mln","40 mln","60 mln","100 mln"],why:"100 − 60 = 40 mln."},
+"prof1b":{q:"Yalpi foyda 40 mln, operatsion xarajatlar 25 mln. Operatsion foyda nimaga teng?",o:["65 mln","25 mln","15 mln","40 mln"],why:"40 − 25 = 15 mln."},
+"prof1c":{q:"Operatsion foyda 15 mln, foizlar 5 mln, soliq 2 mln. Sof foyda nimaga teng?",o:["8 mln","10 mln","13 mln","22 mln"],why:"15 − 5 − 2 = 8 mln."},
+"gm1":{q:"Narxi 10 000 so‘m, tannarxi 7 000 so‘m. Yalpi marja qancha?",why:"(10 000 − 7 000) / 10 000 = 30%."},
+"gm2":{q:"Narxi 12 000 so‘m, tannarxi 9 000 so‘m. Bitta qadoqdan qancha yalpi foyda?",o:["2 000 so‘m","3 000 so‘m","4 000 so‘m","21 000 so‘m"],why:"12 000 − 9 000 = 3 000 so‘m."},
+"gm3":{q:"Tannarx oshdi, narx o‘zgarmadi. Yalpi marja nima bo‘ladi?",o:["Oshadi","O‘zgarmaydi","Kamayadi"],why:"Bitta qadoqdan foyda kamayadi, tushum esa avvalgidek, shuning uchun ulush pasayadi."},
+"lq1":{q:"Qaysi biri likvidroq?",o:["Tovarli ombor","Hisobdagi pul","Uskuna"],why:"Pul allaqachon pul, uni sotish shart emas."},
+"lq2":{q:"«Likvidlik» inglizchada qanday?",why:"Liquidity. Liability bilan adashtirmang, bu majburiyat."},
+"lq3":{q:"Bir haftadan keyin yetkazib beruvchiga 50 mln so‘m to‘lash kerak. Hisobda 10 mln, omborda 200 mln so‘mlik tovar. Muammo nimada?",o:["Pul juda ko‘p","Likvidlik yetishmaydi","Marja past"],why:"Aktivlar ko‘p, lekin tez pulga aylanmaydi."},
+"ias1a":{q:"Qaysi hisobot kompaniyaning ma’lum sanadagi moliyaviy holatini ko‘rsatadi?",why:"Bu moliyaviy holat to‘g‘risidagi hisobot (balans): sanadagi aktivlar, majburiyatlar va kapital."},
+"ias1b":{q:"Qarz 100 mln so‘m, shundan 30 mlnni 12 oy ichida qaytarish kerak. Qisqa muddatli majburiyat sifatida qancha ko‘rsatiladi?",o:["100 mln","70 mln","30 mln","0"],why:"Qisqa muddatli deb 12 oy ichida to‘lanadigan qism hisoblanadi: 30 mln."},
+"ias1c":{q:"IAS 1 bo‘yicha hisobot tuzishda qaysi faraz asos bo‘ladi?",why:"Going concern: tugatish niyati yoki zarurati bo‘lmasa, kompaniya faoliyatini davom ettiradi."},
+"ias2a":{q:"IAS 2 bo‘yicha zaxiralar qaysi qiymat bo‘yicha baholanadi?",o:["Tannarx va NRVdan kichigi bo‘yicha","Tannarx va NRVdan kattasi bo‘yicha","Faqat bozor narxi bo‘yicha","Faqat tannarx bo‘yicha"],why:"Lower of cost and NRV: zaxira haqiqatda olish mumkin bo‘lgan summadan yuqori ko‘rsatilmaydi."},
+"ias2b":{q:"Tannarx 8 000 so‘m, sotish narxi 9 000 so‘m, sotish xarajatlari 1 500 so‘m. NRV nimaga teng?",why:"NRV = 9 000 − 1 500 = 7 500. Bu tannarx 8 000 dan kam, demak zaxira 7 500 gacha hisobdan chiqariladi."},
+"ias2c":{q:"IAS 2 zaxiralarni hisobdan chiqarishning qaysi usulini taqiqlaydi?",o:["FIFO","O‘rtacha tortilgan qiymat","LIFO"],why:"IAS 2 FIFO va o‘rtacha tortilgan qiymatga ruxsat beradi, LIFO taqiqlangan."},
+"ias16a":{q:"Qiymati 90 mln so‘m, tugatish qiymati 10 mln, muddati 8 yil. Yillik amortizatsiya qancha?",o:["10 mln","11,25 mln","12 mln","8 mln"],why:"(90 − 10) / 8 = 10 mln yiliga."},
+"ias16b":{q:"Uskuna 120 mlnga sotib olingan, amortizatsiya yiliga 20 mln. 3 yildan keyin balans qiymati qancha?",o:["100 mln","80 mln","60 mln","40 mln"],why:"120 − 3 × 20 = 60 mln."},
+"ias16c":{q:"Uskunaning dastlabki qiymatiga nimalar kiradi?",o:["Faqat hisob-fakturadagi narx","Narx, yetkazib berish va o‘rnatish","Narx va xodimlarni o‘qitish","Narx va ma’muriy xarajatlar"],why:"Aktivni ish holatiga keltirishga bevosita bog‘liq xarajatlar kiradi: narx, yetkazib berish, o‘rnatish. Xodimlarni o‘qitish va ma’muriy xarajatlar kirmaydi."},
+"ias36a":{q:"Qoplanadigan summa (recoverable amount) nima?",o:["FVLCD va VIUdan kattasi","FVLCD va VIUdan kichigi","Doim VIU","Balans qiymati minus amortizatsiya"],why:"Qoplanadigan summa: sotish xarajatlari chegirilgan adolatli qiymat va foydalanish qiymatidan kattasi."},
+"ias36b":{q:"Balans qiymati 100 mln, FVLCD 70 mln, VIU 85 mln. Qadrsizlanish zarari nimaga teng?",o:["30 mln","15 mln","0","45 mln"],why:"Qoplanadigan summa = 70 va 85 dan kattasi = 85. Zarar = 100 − 85 = 15 mln."},
+"ias36c":{q:"Balans qiymati 50 mln, qoplanadigan summa 60 mln. Qancha zarar tan olinadi?",o:["10 mln","Manfiy zarar 10 mln","Zarar tan olinmaydi"],why:"Qoplanadigan summa balans qiymatidan yuqori, demak qadrsizlanish yo‘q."},
+"ifrs15a":{q:"IFRS 15 bo‘yicha tushumni tan olish modelida nechta bosqich bor?",why:"Besh bosqich: shartnoma, bajarilishi lozim majburiyatlar, bitim narxi, narxni taqsimlash, tushumni tan olish."},
+"ifrs15b":{q:"2 000 qadoq 10 000 so‘mdan 10% chegirma bilan sotildi. Bitim narxi nimaga teng?",o:["20 mln","18 mln","2 mln","22 mln"],why:"20 mln × (1 − 0,10) = 18 mln."},
+"ifrs15c":{q:"Kompaniya tushumni qachon tan oladi?",o:["Shartnoma imzolanganda","To‘lov olinganda","Nazorat xaridorga o‘tganda"],why:"Majburiyat bajarilganda, ya’ni nazorat xaridorga o‘tganda tan olinadi, to‘lov vaqtidan qat’i nazar."}
+};
+var UI={
+ru:{title:"Финансы по шагам",hint:"Урок, пример, вопросы. Ошибки возвращаются через 1, 3 и 7 дней.",done:"курс пройден",pts:"очки",streak:"дней подряд",rev:"К повторению",q1:"вопрос",qn:"вопр.",prog:"Программа",again:"Повторить",start:"Начать",locked:"Закрыто",all:"Все уроки пройдены. Новые уроки скоро появятся.",lesson:"Урок",ex:"Пример",toq:"К вопросам",repeat:"Повторение",qof:"вопрос {a} из {b}",ok:"Верно",bad:"Неверно",next:"Дальше",fin:"Завершить",perfect:"Без ошибок",lessonDone:"Урок завершён",repErr:"Повторение ошибок",right:"Верных ответов",of:"{a} из {b}",score:"Очки",series:"Серия",days:"{n} дн.",course:"Курс пройден",wrong:"Вопросы с ошибками вернутся завтра.",cont:"Продолжить",t_basics:"С нуля",t_dipifr:"DipIFR",back:"Назад",exit:"Выйти"},
+uz:{title:"Moliya qadamma-qadam",hint:"Dars, misol, savollar. Xatolar 1, 3 va 7 kundan keyin qaytadi.",done:"kurs bajarildi",pts:"ballar",streak:"kun ketma-ket",rev:"Takrorlash uchun",q1:"savol",qn:"savol",prog:"Dastur",again:"Takrorlash",start:"Boshlash",locked:"Yopiq",all:"Barcha darslar tugallandi. Yangi darslar tez orada qo‘shiladi.",lesson:"Dars",ex:"Misol",toq:"Savollarga o‘tish",repeat:"Takrorlash",qof:"{a}-savol, jami {b} ta",ok:"To‘g‘ri",bad:"Noto‘g‘ri",next:"Keyingi",fin:"Yakunlash",perfect:"Xatosiz",lessonDone:"Dars yakunlandi",repErr:"Xatolarni takrorlash",right:"To‘g‘ri javoblar",of:"{b} tadan {a} ta",score:"Ballar",series:"Seriya",days:"{n} kun",course:"Kurs bajarildi",wrong:"Xato qilingan savollar ertaga qaytadi.",cont:"Davom etish",t_basics:"Noldan",t_dipifr:"DipIFR",back:"Orqaga",exit:"Chiqish"}
+};
 var STEPS=[1,3,7];
 var tg=window.Telegram&&Telegram.WebApp;
 if(tg){try{tg.ready();tg.expand()}catch(e){}}
-var S={done:[],points:0,streak:0,lastDay:"",mistakes:{}};
+var S={done:[],points:0,streak:0,lastDay:"",mistakes:{},track:"basics",lang:"ru"};
 var $=function(i){return document.getElementById(i)};
 
 /* ===== Хранилище ===== */
@@ -152,45 +278,59 @@ function touchStreak(){var t=day(0);if(S.lastDay===t)return;S.streak=(S.lastDay=
 function liveStreak(){return(S.lastDay===day(0)||S.lastDay===day(-1))?S.streak:0}
 
 /* ===== Данные ===== */
+function TL(){return TRACKS[S.track]?TRACKS[S.track].L:BASIC}
+function doneCount(){return TL().filter(function(L){return S.done.indexOf(L.id)>=0}).length}
 function findQ(id){for(var i=0;i<LESSONS.length;i++)for(var j=0;j<LESSONS[i].qs.length;j++)if(LESSONS[i].qs[j].id===id)return LESSONS[i].qs[j]}
 function dueIds(){var t=day(0);return Object.keys(S.mistakes).filter(function(id){return S.mistakes[id].due<=t&&findQ(id)})}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function haptic(t){try{if(tg&&tg.HapticFeedback)tg.HapticFeedback.notificationOccurred(t)}catch(e){}}
 
+/* ===== Язык ===== */
+function t(k,v){var s=(UI[S.lang]||UI.ru)[k]||UI.ru[k]||k;if(v)for(var x in v)s=s.replace("{"+x+"}",v[x]);return s}
+function LT(L){var u=S.lang==="uz"?UZ[L.id]:null;return{ru:u?u.ru:L.ru,def:u?u.def:L.def,tape:u?u.tape:L.tape}}
+function QT(q){var u=S.lang==="uz"?UZQ[q.id]:null;return{q:u?u.q:q.q,o:(u&&u.o)?u.o:q.o,why:u?u.why:q.why}}
+function langBox(){return '<div class="lang"><button data-l="ru" class="'+(S.lang==="ru"?'on':'')+'">RU</button><button data-l="uz" class="'+(S.lang==="uz"?'on':'')+'">UZ</button></div>'}
+function bindLang(fn){document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){S.lang=b.dataset.l;save();fn()}})}
+
 /* ===== Главный экран ===== */
 function home(){
   window.scrollTo(0,0);
-  var n=LESSONS.length,pct=Math.round(S.done.length/n*100),due=dueIds().length;
-  var first=-1;for(var i=0;i<n;i++)if(S.done.indexOf(LESSONS[i].id)<0){first=i;break}
-  var h='<h1>Финансы по шагам</h1><div class="hint">Термин, пример, вопросы. Ошибки возвращаются через 1, 3 и 7 дней.</div>';
-  h+='<div class="kpis"><div class="kpi main"><b>'+pct+'%</b><span>курс пройден</span></div>'
-    +'<div class="kpi"><b>'+S.points+'</b><span>очки</span></div>'
-    +'<div class="kpi"><b>'+liveStreak()+'</b><span>дней подряд</span></div></div>';
+  var n=TL().length,pct=Math.round(doneCount()/n*100),due=dueIds().length;
+  var first=-1;for(var i=0;i<n;i++)if(S.done.indexOf(TL()[i].id)<0){first=i;break}
+  var h='<div class="hd"><h1>'+t('title')+'</h1>'+langBox()+'</div><div class="hint">'+t('hint')+'</div>';
+  h+='<div class="tabs">'+Object.keys(TRACKS).map(function(k){return '<button class="tab'+(k===S.track?' on':'')+'" data-t="'+k+'">'+t('t_'+k)+'</button>'}).join('')+'</div>';
+  h+='<div class="kpis"><div class="kpi main"><b>'+pct+'%</b><span>'+t('done')+'</span></div>'
+    +'<div class="kpi"><b>'+S.points+'</b><span>'+t('pts')+'</span></div>'
+    +'<div class="kpi"><b>'+liveStreak()+'</b><span>'+t('streak')+'</span></div></div>';
   h+='<div class="line"><i style="width:'+pct+'%"></i></div>';
-  if(due)h+='<button class="rev" id="rev"><span>К повторению</span><b>'+due+' '+(due===1?'вопрос':'вопр.')+'</b></button>';
-  h+='<div class="sec">Программа</div><div class="rows">';
-  LESSONS.forEach(function(L,i){
+  if(due)h+='<button class="rev" id="rev"><span>'+t('rev')+'</span><b>'+due+' '+(due===1?t('q1'):t('qn'))+'</b></button>';
+  h+='<div class="sec">'+t('prog')+'</div><div class="rows">';
+  TL().forEach(function(L,i){
     var done=S.done.indexOf(L.id)>=0,cur=i===first,locked=!done&&!cur;
     h+='<button class="row '+(done?'done':cur?'cur':'')+'" data-i="'+i+'"'+(locked?' disabled':'')+'><span class="idx">'+(done?'✓':(i+1))+'</span>'
-      +'<span class="rt"><b>'+esc(L.en)+'</b><small>'+esc(L.ru)+'</small></span>'
-      +'<span class="st">'+(done?'Повторить':cur?'Начать':'Закрыто')+'</span></button>';
+      +'<span class="rt"><b>'+esc(L.en)+'</b><small>'+esc(LT(L).ru)+'</small></span>'
+      +'<span class="st">'+(done?t('again'):cur?t('start'):t('locked'))+'</span></button>';
   });
   h+='</div>';
-  if(first<0)h+='<p class="hint">Все уроки пройдены. Новые уроки скоро появятся.</p>';
+  if(first<0)h+='<p class="hint">'+t('all')+'</p>';
   $("app").innerHTML=h;
-  document.querySelectorAll(".row").forEach(function(b){b.onclick=function(){lesson(LESSONS[+b.dataset.i])}});
+  bindLang(home);
+  document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){S.track=b.dataset.t;save();home()}});
+  document.querySelectorAll(".row").forEach(function(b){b.onclick=function(){lesson(TL()[+b.dataset.i])}});
   if(due)$("rev").onclick=function(){quiz(dueIds().map(findQ),null)};
 }
 
 /* ===== Урок ===== */
 function lesson(L){
   window.scrollTo(0,0);
-  var h='<div class="top"><button class="x" id="bk" aria-label="Назад">←</button><div class="hint">Урок</div></div>';
-  h+='<div class="term">'+esc(L.en)+'</div><div class="hint">'+esc(L.ru)+'</div>';
-  h+='<div class="def">'+esc(L.def)+'</div>';
-  h+='<div class="ex"><h3>Пример</h3><pre>'+esc(L.tape)+'</pre></div>';
-  h+='<div class="bar"><div><button class="btn" id="go">К вопросам</button></div></div>';
+  var T=LT(L);
+  var h='<div class="top"><button class="x" id="bk" aria-label="'+t('back')+'">←</button><div class="hint">'+t('lesson')+'</div>'+langBox()+'</div>';
+  h+='<div class="term">'+esc(L.en)+'</div><div class="hint">'+esc(T.ru)+'</div>';
+  h+='<div class="def">'+esc(T.def)+'</div>';
+  h+='<div class="ex"><h3>'+t('ex')+'</h3><pre>'+esc(T.tape)+'</pre></div>';
+  h+='<div class="bar"><div><button class="btn" id="go">'+t('toq')+'</button></div></div>';
   $("app").innerHTML=h;
+  bindLang(function(){lesson(L)});
   $("bk").onclick=home;$("go").onclick=function(){quiz(L.qs.slice(),L)};
 }
 
@@ -200,17 +340,17 @@ function quiz(qs,L){
   if(!qs.length)return home();
   function show(){
     window.scrollTo(0,0);
-    var q=qs[i];
-    var h='<div class="top"><button class="x" id="bk" aria-label="Выйти">←</button><div class="line"><i style="width:'+Math.round(i/qs.length*100)+'%"></i></div></div>';
-    h+='<div class="qn">'+(L?esc(L.en):'Повторение')+' · вопрос '+(i+1)+' из '+qs.length+'</div><div class="q">'+esc(q.q)+'</div>';
-    q.o.forEach(function(t,n){h+='<button class="opt" data-n="'+n+'"><i>'+String.fromCharCode(65+n)+'</i><span>'+esc(t)+'</span></button>'});
+    var q=qs[i],Q=QT(q);
+    var h='<div class="top"><button class="x" id="bk" aria-label="'+t('exit')+'">←</button><div class="line"><i style="width:'+Math.round(i/qs.length*100)+'%"></i></div></div>';
+    h+='<div class="qn">'+(L?esc(L.en):t('repeat'))+' · '+t('qof',{a:i+1,b:qs.length})+'</div><div class="q">'+esc(Q.q)+'</div>';
+    Q.o.forEach(function(x,n){h+='<button class="opt" data-n="'+n+'"><i>'+String.fromCharCode(65+n)+'</i><span>'+esc(x)+'</span></button>'});
     h+='<div id="fb"></div>';
     $("app").innerHTML=h;$("bk").onclick=home;
     var bs=document.querySelectorAll(".opt");
     bs.forEach(function(b){b.onclick=function(){answer(q,+b.dataset.n,bs)}});
   }
   function answer(q,n,bs){
-    var ok=n===q.a;
+    var ok=n===q.a,Q=QT(q);
     bs.forEach(function(b,k){b.disabled=true;if(k===q.a)b.classList.add("ok");else if(k===n)b.classList.add("bad")});
     var m=S.mistakes[q.id];
     if(ok){
@@ -220,21 +360,21 @@ function quiz(qs,L){
     }else{haptic("error");S.mistakes[q.id]={step:0,due:day(STEPS[0])}}
     touchStreak();save();
     var last=i===qs.length-1;
-    $("fb").innerHTML='<div class="fb '+(ok?'ok':'bad')+'"><b>'+(ok?'Верно':'Неверно')+'</b>'+esc(q.why)+'</div>'
-      +'<div class="bar"><div><button class="btn" id="nx">'+(last?'Завершить':'Дальше')+'</button></div></div>';
+    $("fb").innerHTML='<div class="fb '+(ok?'ok':'bad')+'"><b>'+(ok?t('ok'):t('bad'))+'</b>'+esc(Q.why)+'</div>'
+      +'<div class="bar"><div><button class="btn" id="nx">'+(last?t('fin'):t('next'))+'</button></div></div>';
     $("nx").onclick=function(){if(last)finish();else{i++;show()}};
     $("nx").scrollIntoView({block:"nearest"});
   }
   function finish(){
     if(L&&!replay){S.done.push(L.id);S.points+=20;gained+=20}
     touchStreak();save();
-    var h='<h1>'+(right===qs.length?'Без ошибок':'Урок завершён')+'</h1><div class="hint">'+(L?esc(L.en)+' · '+esc(L.ru):'Повторение ошибок')+'</div>';
-    h+='<div class="res"><div><span>Верных ответов</span><b>'+right+' из '+qs.length+'</b></div>'
-      +'<div><span>Очки</span><b>+'+gained+'</b></div>'
-      +'<div><span>Серия</span><b>'+liveStreak()+' дн.</b></div>'
-      +'<div><span>Курс пройден</span><b>'+Math.round(S.done.length/LESSONS.length*100)+'%</b></div></div>';
-    if(right<qs.length)h+='<p class="hint">Вопросы с ошибками вернутся завтра.</p>';
-    h+='<div class="bar"><div><button class="btn" id="hm">Продолжить</button></div></div>';
+    var h='<h1>'+(right===qs.length?t('perfect'):t('lessonDone'))+'</h1><div class="hint">'+(L?esc(L.en)+' · '+esc(LT(L).ru):t('repErr'))+'</div>';
+    h+='<div class="res"><div><span>'+t('right')+'</span><b>'+t('of',{a:right,b:qs.length})+'</b></div>'
+      +'<div><span>'+t('score')+'</span><b>+'+gained+'</b></div>'
+      +'<div><span>'+t('series')+'</span><b>'+t('days',{n:liveStreak()})+'</b></div>'
+      +'<div><span>'+t('course')+'</span><b>'+Math.round(doneCount()/TL().length*100)+'%</b></div></div>';
+    if(right<qs.length)h+='<p class="hint">'+t('wrong')+'</p>';
+    h+='<div class="bar"><div><button class="btn" id="hm">'+t('cont')+'</button></div></div>';
     $("app").innerHTML=h;$("hm").onclick=home;
   }
   show();
