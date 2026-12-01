@@ -7,102 +7,97 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{
-  --bg:#ffffff;--text:#3c3c3c;--hint:#8a8a8a;--line:#e5e5e5;--card:#f7f7f7;
-  --green:#58cc02;--green-d:#46a302;--blue:#1cb0f6;--blue-d:#1899d6;
-  --gold:#ffc800;--gold-d:#e0a800;--red:#ff4b4b;--red-d:#ea2b2b;--grey:#e5e5e5;--grey-d:#cfcfcf;
-  --ok-bg:#d7ffb8;--bad-bg:#ffdfe0;--ok-t:#3d8a00;--bad-t:#c92a2a;
+  --bg:#f3f4f6;--card:#ffffff;--text:#10151c;--hint:#6a7482;--line:#e1e4e9;
+  --acc:#12a56a;--acc-ink:#ffffff;--gold:#b88a14;--bad:#d6454f;
+  --ok-bg:rgba(18,165,106,.10);--bad-bg:rgba(214,69,79,.10);
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#131f24;--text:#eaf2f5;--hint:#8fa3ad;--line:#2f414a;--card:#1d2d34;--grey:#2f414a;--grey-d:#22333b;
-  --ok-bg:#1f3b12;--bad-bg:#4a1d1f;--ok-t:#8fe04f;--bad-t:#ff8f8f}
+  :root{--bg:#0d1117;--card:#161c25;--text:#e8ecf2;--hint:#8b96a5;--line:#252e3a;
+  --acc:#19c37d;--acc-ink:#04170e;--gold:#e3b341;--bad:#f0616d;
+  --ok-bg:rgba(25,195,125,.12);--bad-bg:rgba(240,97,109,.12)}
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);
-  font:17px/1.45 ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif}
-body{max-width:520px;margin:0 auto;padding:14px 16px calc(150px + env(safe-area-inset-bottom,0px))}
-h1,h2{margin:0;font-weight:800;line-height:1.2}
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{max-width:520px;margin:0 auto;padding:20px 16px calc(120px + env(safe-area-inset-bottom,0px))}
+h1{font-size:24px;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}
 p{margin:0 0 12px}
-.hint{color:var(--hint);font-size:15px}
+.hint{color:var(--hint);font-size:14px}
+.num{font-variant-numeric:tabular-nums}
+
+/* панель показателей */
+.kpis{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0 8px}
+.kpi{background:var(--card);padding:14px 12px}
+.kpi b{display:block;font-size:26px;font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--hint)}
+.kpi.main b{color:var(--acc)}
+.line{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:10px 0 24px}
+.line i{display:block;height:100%;background:var(--acc);border-radius:3px;transition:width .5s}
+
+/* список курса */
+.sec{font-size:13px;color:var(--hint);margin:0 0 8px}
+.rows{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.row{display:flex;align-items:center;gap:14px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;
+  font:inherit;text-align:left;padding:14px 16px;cursor:pointer}
+.row:last-child{border-bottom:0}
+.row:disabled{cursor:default;opacity:.45}
+.row:active:not(:disabled){background:var(--bg)}
+.idx{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-variant-numeric:tabular-nums;color:var(--hint);flex:none}
+.row.done .idx{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.row.cur .idx{border-color:var(--acc);color:var(--acc)}
+.rt{flex:1;min-width:0}
+.rt b{display:block;font-weight:600}
+.rt small{color:var(--hint);font-size:13px}
+.st{font-size:13px;color:var(--hint);flex:none}
+.row.cur .st{color:var(--acc);font-weight:600}
+.rev{border:1px solid var(--gold);border-radius:14px;background:none;color:var(--text);font:inherit;width:100%;text-align:left;
+  padding:14px 16px;margin-bottom:16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.rev b{color:var(--gold);font-variant-numeric:tabular-nums}
 
 /* кнопки */
-.btn{display:block;width:100%;border:0;border-bottom:5px solid var(--green-d);border-radius:16px;
-  background:var(--green);color:#fff;font:inherit;font-weight:800;font-size:18px;padding:15px 16px;cursor:pointer;text-align:center}
-.btn:active{transform:translateY(3px);border-bottom-width:2px}
-.btn.blue{background:var(--blue);border-bottom-color:var(--blue-d)}
-.btn.red{background:var(--red);border-bottom-color:var(--red-d)}
-.btn.ghost{background:var(--bg);color:var(--blue);border:2px solid var(--line);border-bottom-width:5px}
-.btn:focus-visible,.opt:focus-visible,.node:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.btn:disabled{opacity:.5}
-
-/* верх */
-.bar-top{display:flex;gap:10px;margin-bottom:14px}
-.chip{flex:1;display:flex;align-items:center;gap:8px;background:var(--card);border-radius:16px;padding:10px 12px;font-weight:800;font-size:19px}
-.chip small{display:block;font-size:12px;color:var(--hint);font-weight:600}
-.chip .ic{font-size:26px}
-.hero{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
-.mascot{font-size:56px;line-height:1}
-.bubble{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:700;position:relative}
-
-/* прогресс */
-.prog{height:16px;background:var(--grey);border-radius:10px;overflow:hidden;position:relative;margin:8px 0 4px}
-.prog i{display:block;height:100%;background:var(--green);border-radius:10px;transition:width .4s;position:relative}
-.prog i::after{content:"";position:absolute;left:8px;right:8px;top:3px;height:4px;border-radius:3px;background:rgba(255,255,255,.35)}
-
-/* путь уроков */
-.path{display:flex;flex-direction:column;align-items:center;gap:6px;margin:10px 0 20px}
-.step{display:flex;flex-direction:column;align-items:center;gap:6px}
-.node{width:84px;height:84px;border-radius:50%;border:0;border-bottom:8px solid var(--grey-d);background:var(--grey);
-  font-size:34px;cursor:pointer;color:var(--hint)}
-.node.done{background:var(--gold);border-bottom-color:var(--gold-d);color:#fff}
-.node.cur{background:var(--green);border-bottom-color:var(--green-d);color:#fff;animation:pulse 1.6s ease-in-out infinite}
-.node:active{transform:translateY(4px);border-bottom-width:4px}
-.lab{font-weight:800;font-size:15px;text-align:center}
-.lab small{display:block;color:var(--hint);font-weight:600}
-.step:nth-child(even){transform:translateX(44px)}
-.step:nth-child(odd){transform:translateX(-24px)}
-.start{background:var(--bg);color:var(--green);border:2px solid var(--line);border-radius:12px;padding:4px 12px;font-weight:800;font-size:14px}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(88,204,2,.45)}50%{box-shadow:0 0 0 14px rgba(88,204,2,0)}}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);
+  padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+.bar>div{max-width:520px;margin:0 auto}
+.btn{display:block;width:100%;border:0;border-radius:12px;background:var(--acc);color:var(--acc-ink);
+  font:inherit;font-weight:650;font-size:17px;padding:15px 16px;cursor:pointer}
+.btn:active{opacity:.85}
+.btn.out{background:none;color:var(--text);border:1px solid var(--line)}
+.btn:focus-visible,.row:focus-visible,.opt:focus-visible,.rev:focus-visible,.x:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
 /* урок */
-.lcard{background:var(--card);border-radius:20px;padding:18px;margin-bottom:14px}
-.badge{display:inline-block;background:var(--blue);color:#fff;border-radius:10px;padding:3px 10px;font-weight:800;font-size:13px;margin-bottom:8px}
-.big{font-size:30px;font-weight:800;line-height:1.15}
-.tape{margin-top:12px;border-radius:16px;background:var(--bg);border:2px solid var(--line);border-left:8px solid var(--gold);
-  padding:12px 14px;font:15px/1.8 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap}
-.tag{font-weight:800;color:var(--gold-d);font-size:14px;margin-top:14px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.x{background:none;border:0;color:var(--hint);font:inherit;font-size:22px;cursor:pointer;padding:2px 8px 2px 0}
+.top .line{flex:1;margin:0}
+.term{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:4px 0 2px}
+.def{font-size:18px;margin:14px 0 20px}
+.ex{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.ex h3{margin:0;font-size:13px;font-weight:500;color:var(--hint);padding:10px 14px;border-bottom:1px solid var(--line)}
+.ex pre{margin:0;padding:14px;font:14px/1.9 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;font-variant-numeric:tabular-nums}
 
-/* вопрос */
-.qtop{display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.x{background:none;border:0;font-size:26px;color:var(--hint);cursor:pointer;padding:4px 8px}
-.qtop .prog{flex:1;margin:0}
-.q{font-size:23px;font-weight:800;margin-bottom:18px}
-.opt{display:block;width:100%;text-align:left;font:inherit;font-weight:700;font-size:18px;color:var(--text);
-  background:var(--bg);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:14px 16px;margin-bottom:12px;cursor:pointer}
-.opt:active:not(:disabled){transform:translateY(3px);border-bottom-width:2px}
-.opt.ok{border-color:var(--green);background:var(--ok-bg);color:var(--ok-t)}
-.opt.bad{border-color:var(--red);background:var(--bad-bg);color:var(--bad-t)}
+/* вопросы */
+.qn{font-size:13px;color:var(--hint);margin-bottom:6px}
+.q{font-size:21px;font-weight:600;line-height:1.35;margin-bottom:20px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--text);
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer}
+.opt i{font-style:normal;width:26px;height:26px;border-radius:6px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+  font-size:13px;color:var(--hint);flex:none}
+.opt:active:not(:disabled){background:var(--bg)}
 .opt:disabled{cursor:default}
-.panel{position:fixed;left:0;right:0;bottom:0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));
-  animation:up .25s ease-out}
-.panel.ok{background:var(--ok-bg)}
-.panel.bad{background:var(--bad-bg)}
-.panel>div{max-width:520px;margin:0 auto}
-.panel b{display:block;font-size:21px;margin-bottom:4px}
-.panel.ok b{color:var(--ok-t)}.panel.bad b{color:var(--bad-t)}
-.panel p{font-weight:600;margin-bottom:14px}
-@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.opt.ok{border-color:var(--acc);background:var(--ok-bg)}
+.opt.ok i{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.bad i{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb{border-left:3px solid var(--acc);padding:2px 0 2px 12px;margin-top:16px;font-size:15px}
+.fb.bad{border-color:var(--bad)}
+.fb b{display:block}.fb.ok b{color:var(--acc)}.fb.bad b{color:var(--bad)}
 
-/* финал */
-.fin{text-align:center;padding-top:20px}
-.fin .trophy{font-size:96px;line-height:1;animation:pop .6s ease-out}
-.fin h1{font-size:30px;margin:12px 0 18px}
-.sc{display:flex;gap:10px;margin-bottom:22px}
-.sc div{flex:1;border:2px solid var(--line);border-radius:16px;overflow:hidden;font-weight:800;font-size:22px;padding-bottom:10px}
-.sc div span{display:block;font-size:12px;color:#fff;padding:4px 0;margin-bottom:8px}
-@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
-.conf{position:fixed;top:-30px;font-size:26px;animation:fall 2.4s linear forwards;pointer-events:none}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* итог */
+.res{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:20px 0}
+.res div{display:flex;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.res div:last-child{border-bottom:0}
+.res b{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -110,17 +105,17 @@ p{margin:0 0 12px}
 <script>
 /* ===== УРОКИ: добавляй новые сюда ===== */
 var LESSONS=[
-{id:"gross-margin",en:"Gross margin",ru:"Валовая маржа",ic:"🍟",
+{id:"gross-margin",en:"Gross margin",ru:"Валовая маржа",
  def:"Доля выручки, которая остаётся после себестоимости товара.",
- tape:"Пачка чипсов: цена магазину 10 000 сум, себестоимость 6 500 сум.\nВаловая прибыль = 10 000 − 6 500 = 3 500 сум\nВаловая маржа   = 3 500 / 10 000 = 35%",
+ tape:"Пачка чипсов: цена магазину 10 000 сум, себестоимость 6 500 сум.\n\nВаловая прибыль   10 000 − 6 500 = 3 500 сум\nВаловая маржа     3 500 / 10 000 = 35%",
  qs:[
  {id:"gm1",q:"Цена 10 000 сум, себестоимость 7 000 сум. Какая валовая маржа?",o:["25%","30%","35%","70%"],a:1,why:"(10 000 − 7 000) / 10 000 = 30%."},
  {id:"gm2",q:"Цена 12 000 сум, себестоимость 9 000 сум. Сколько валовой прибыли с одной пачки?",o:["2 000 сум","3 000 сум","4 000 сум","21 000 сум"],a:1,why:"12 000 − 9 000 = 3 000 сум."},
  {id:"gm3",q:"Себестоимость выросла, цена осталась прежней. Что будет с валовой маржой?",o:["Вырастет","Не изменится","Снизится"],a:2,why:"Прибыль с пачки уменьшается, а выручка прежняя, поэтому доля падает."}
  ]},
-{id:"liquidity",en:"Liquidity",ru:"Ликвидность",ic:"💧",
+{id:"liquidity",en:"Liquidity",ru:"Ликвидность",
  def:"Насколько быстро актив можно превратить в деньги без потери цены.",
- tape:"Деньги на счёте: 10 млн сум → доступны сразу.\nСклад чипсов на 200 млн сум → сначала нужно продать.\nВывод: деньги ликвиднее склада.",
+ tape:"Деньги на счёте        10 млн сум   доступны сразу\nСклад чипсов          200 млн сум   сначала нужно продать\n\nВывод: деньги ликвиднее склада.",
  qs:[
  {id:"lq1",q:"Что ликвиднее?",o:["Склад с товаром","Деньги на счёте","Оборудование"],a:1,why:"Деньги уже деньги, их не нужно продавать."},
  {id:"lq2",q:"Как по-английски «ликвидность»?",o:["Liability","Liquidity","Equity","Margin"],a:1,why:"Liquidity. Не путай с Liability, это обязательство."},
@@ -161,45 +156,42 @@ function findQ(id){for(var i=0;i<LESSONS.length;i++)for(var j=0;j<LESSONS[i].qs.
 function dueIds(){var t=day(0);return Object.keys(S.mistakes).filter(function(id){return S.mistakes[id].due<=t&&findQ(id)})}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function haptic(t){try{if(tg&&tg.HapticFeedback)tg.HapticFeedback.notificationOccurred(t)}catch(e){}}
-function confetti(){
-  var e=["🎉","⭐","🍟","✨","💰"];
-  for(var i=0;i<18;i++){var c=document.createElement("div");c.className="conf";c.textContent=e[i%e.length];
-    c.style.left=Math.random()*95+"%";c.style.animationDelay=(Math.random()*.8)+"s";document.body.appendChild(c);
-    (function(n){setTimeout(function(){n.remove()},3500)})(c)}
-}
 
-/* ===== Главный экран: путь уроков ===== */
+/* ===== Главный экран ===== */
 function home(){
   window.scrollTo(0,0);
   var n=LESSONS.length,pct=Math.round(S.done.length/n*100),due=dueIds().length;
-  var firstOpen=-1;for(var i=0;i<n;i++)if(S.done.indexOf(LESSONS[i].id)<0){firstOpen=i;break}
-  var h='<div class="bar-top"><div class="chip"><span class="ic">🔥</span><div>'+liveStreak()+'<small>дней подряд</small></div></div>'
-       +'<div class="chip"><span class="ic">⭐</span><div>'+S.points+'<small>очки</small></div></div></div>';
-  h+='<div class="hero"><div class="mascot">🍟</div><div class="bubble">'+(S.done.length?'Отлично идёшь! Продолжим?':'Привет! Готов к первому уроку?')+'</div></div>';
-  h+='<div class="hint">Прогресс курса: '+pct+'%</div><div class="prog"><i style="width:'+pct+'%"></i></div>';
-  if(due)h+='<button class="btn red" id="rev" style="margin-top:14px">Повторить ошибки: '+due+'</button>';
-  h+='<div class="path">';
+  var first=-1;for(var i=0;i<n;i++)if(S.done.indexOf(LESSONS[i].id)<0){first=i;break}
+  var h='<h1>Финансы по шагам</h1><div class="hint">Термин, пример, вопросы. Ошибки возвращаются через 1, 3 и 7 дней.</div>';
+  h+='<div class="kpis"><div class="kpi main"><b>'+pct+'%</b><span>курс пройден</span></div>'
+    +'<div class="kpi"><b>'+S.points+'</b><span>очки</span></div>'
+    +'<div class="kpi"><b>'+liveStreak()+'</b><span>дней подряд</span></div></div>';
+  h+='<div class="line"><i style="width:'+pct+'%"></i></div>';
+  if(due)h+='<button class="rev" id="rev"><span>К повторению</span><b>'+due+' '+(due===1?'вопрос':'вопр.')+'</b></button>';
+  h+='<div class="sec">Программа</div><div class="rows">';
   LESSONS.forEach(function(L,i){
-    var done=S.done.indexOf(L.id)>=0,cur=i===firstOpen,locked=!done&&!cur;
-    h+='<div class="step"><button class="node '+(done?'done':cur?'cur':'')+'" data-i="'+i+'" '+(locked?'disabled aria-label="закрыто"':'')+'>'+(locked?'🔒':done?'✓':L.ic)+'</button>';
-    h+='<div class="lab">'+esc(L.en)+'<small>'+esc(L.ru)+'</small></div>'+(cur?'<div class="start">Начать</div>':'')+'</div>';
+    var done=S.done.indexOf(L.id)>=0,cur=i===first,locked=!done&&!cur;
+    h+='<button class="row '+(done?'done':cur?'cur':'')+'" data-i="'+i+'"'+(locked?' disabled':'')+'><span class="idx">'+(done?'✓':(i+1))+'</span>'
+      +'<span class="rt"><b>'+esc(L.en)+'</b><small>'+esc(L.ru)+'</small></span>'
+      +'<span class="st">'+(done?'Повторить':cur?'Начать':'Закрыто')+'</span></button>';
   });
   h+='</div>';
-  if(firstOpen<0)h+='<p class="hint" style="text-align:center">Все уроки пройдены. Новые уроки скоро появятся.</p>';
+  if(first<0)h+='<p class="hint">Все уроки пройдены. Новые уроки скоро появятся.</p>';
   $("app").innerHTML=h;
-  document.querySelectorAll(".node").forEach(function(b){b.onclick=function(){lesson(LESSONS[+b.dataset.i])}});
+  document.querySelectorAll(".row").forEach(function(b){b.onclick=function(){lesson(LESSONS[+b.dataset.i])}});
   if(due)$("rev").onclick=function(){quiz(dueIds().map(findQ),null)};
 }
 
 /* ===== Урок ===== */
 function lesson(L){
   window.scrollTo(0,0);
-  var h='<div class="qtop"><button class="x" id="bk" aria-label="Закрыть">✕</button></div>';
-  h+='<div class="lcard"><span class="badge">Новый термин</span><div class="big">'+esc(L.en)+'</div><p class="hint" style="margin:2px 0 10px">'+esc(L.ru)+'</p>';
-  h+='<p style="font-weight:700;margin:0">'+esc(L.def)+'</p><div class="tag">Пример</div><div class="tape">'+esc(L.tape)+'</div></div>';
-  h+='<div class="panel" style="background:var(--bg);border-top:2px solid var(--line);animation:none"><div><button class="btn" id="st">Перейти к вопросам</button></div></div>';
+  var h='<div class="top"><button class="x" id="bk" aria-label="Назад">←</button><div class="hint">Урок</div></div>';
+  h+='<div class="term">'+esc(L.en)+'</div><div class="hint">'+esc(L.ru)+'</div>';
+  h+='<div class="def">'+esc(L.def)+'</div>';
+  h+='<div class="ex"><h3>Пример</h3><pre>'+esc(L.tape)+'</pre></div>';
+  h+='<div class="bar"><div><button class="btn" id="go">К вопросам</button></div></div>';
   $("app").innerHTML=h;
-  $("bk").onclick=home;$("st").onclick=function(){quiz(L.qs.slice(),L)};
+  $("bk").onclick=home;$("go").onclick=function(){quiz(L.qs.slice(),L)};
 }
 
 /* ===== Вопросы ===== */
@@ -209,9 +201,9 @@ function quiz(qs,L){
   function show(){
     window.scrollTo(0,0);
     var q=qs[i];
-    var h='<div class="qtop"><button class="x" id="bk" aria-label="Выйти">✕</button><div class="prog"><i style="width:'+Math.round(i/qs.length*100)+'%"></i></div></div>';
-    h+='<div class="q">'+esc(q.q)+'</div>';
-    q.o.forEach(function(t,n){h+='<button class="opt" data-n="'+n+'">'+esc(t)+'</button>'});
+    var h='<div class="top"><button class="x" id="bk" aria-label="Выйти">←</button><div class="line"><i style="width:'+Math.round(i/qs.length*100)+'%"></i></div></div>';
+    h+='<div class="qn">'+(L?esc(L.en):'Повторение')+' · вопрос '+(i+1)+' из '+qs.length+'</div><div class="q">'+esc(q.q)+'</div>';
+    q.o.forEach(function(t,n){h+='<button class="opt" data-n="'+n+'"><i>'+String.fromCharCode(65+n)+'</i><span>'+esc(t)+'</span></button>'});
     h+='<div id="fb"></div>';
     $("app").innerHTML=h;$("bk").onclick=home;
     var bs=document.querySelectorAll(".opt");
@@ -228,20 +220,21 @@ function quiz(qs,L){
     }else{haptic("error");S.mistakes[q.id]={step:0,due:day(STEPS[0])}}
     touchStreak();save();
     var last=i===qs.length-1;
-    $("fb").innerHTML='<div class="panel '+(ok?"ok":"bad")+'"><div><b>'+(ok?"Верно! 🎉":"Неверно")+'</b><p>'+esc(q.why)+'</p>'
-      +'<button class="btn '+(ok?"":"red")+'" id="nx">'+(last?"Завершить":"Дальше")+'</button></div></div>';
+    $("fb").innerHTML='<div class="fb '+(ok?'ok':'bad')+'"><b>'+(ok?'Верно':'Неверно')+'</b>'+esc(q.why)+'</div>'
+      +'<div class="bar"><div><button class="btn" id="nx">'+(last?'Завершить':'Дальше')+'</button></div></div>';
     $("nx").onclick=function(){if(last)finish();else{i++;show()}};
+    $("nx").scrollIntoView({block:"nearest"});
   }
   function finish(){
     if(L&&!replay){S.done.push(L.id);S.points+=20;gained+=20}
-    touchStreak();save();confetti();
-    var perfect=right===qs.length;
-    var h='<div class="fin"><div class="trophy">'+(perfect?'🏆':'👍')+'</div><h1>'+(perfect?'Без ошибок!':'Урок пройден!')+'</h1>';
-    h+='<div class="sc"><div style="border-color:var(--gold)"><span style="background:var(--gold)">Очки</span>+'+gained+'</div>'
-      +'<div style="border-color:var(--green)"><span style="background:var(--green)">Верно</span>'+right+' из '+qs.length+'</div>'
-      +'<div style="border-color:var(--red)"><span style="background:var(--red)">Серия</span>'+liveStreak()+' 🔥</div></div>';
+    touchStreak();save();
+    var h='<h1>'+(right===qs.length?'Без ошибок':'Урок завершён')+'</h1><div class="hint">'+(L?esc(L.en)+' · '+esc(L.ru):'Повторение ошибок')+'</div>';
+    h+='<div class="res"><div><span>Верных ответов</span><b>'+right+' из '+qs.length+'</b></div>'
+      +'<div><span>Очки</span><b>+'+gained+'</b></div>'
+      +'<div><span>Серия</span><b>'+liveStreak()+' дн.</b></div>'
+      +'<div><span>Курс пройден</span><b>'+Math.round(S.done.length/LESSONS.length*100)+'%</b></div></div>';
     if(right<qs.length)h+='<p class="hint">Вопросы с ошибками вернутся завтра.</p>';
-    h+='<button class="btn" id="hm">Продолжить</button></div>';
+    h+='<div class="bar"><div><button class="btn" id="hm">Продолжить</button></div></div>';
     $("app").innerHTML=h;$("hm").onclick=home;
   }
   show();
