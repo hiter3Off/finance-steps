@@ -84,16 +84,20 @@ var S={done:[],points:0,streak:0,lastDay:"",mistakes:{}};
 var $=function(i){return document.getElementById(i)};
 
 /* ===== Хранилище: Telegram CloudStorage, запасной вариант localStorage ===== */
+var inTg=!!(tg&&tg.initData);
+function local(){var v=null;try{v=localStorage.getItem("fin")}catch(e){}return v}
 function load(cb){
-  function fin(raw){try{if(raw){var d=JSON.parse(raw);for(var k in S)if(d[k]!==undefined)S[k]=d[k]}}catch(e){}cb()}
-  if(tg&&tg.CloudStorage&&tg.CloudStorage.getItem){
-    tg.CloudStorage.getItem("fin",function(err,v){fin(err?null:v)});
-  }else{var v=null;try{v=localStorage.getItem("fin")}catch(e){}fin(v)}
+  var fired=false;
+  function fin(raw){if(fired)return;fired=true;try{if(raw){var d=JSON.parse(raw);for(var k in S)if(d[k]!==undefined)S[k]=d[k]}}catch(e){}cb()}
+  if(inTg&&tg.CloudStorage&&tg.CloudStorage.getItem){
+    setTimeout(function(){fin(local())},1500);
+    try{tg.CloudStorage.getItem("fin",function(err,v){fin(err?local():(v||local()))})}catch(e){fin(local())}
+  }else fin(local());
 }
 function save(){
   var s=JSON.stringify(S);
-  if(tg&&tg.CloudStorage&&tg.CloudStorage.setItem){tg.CloudStorage.setItem("fin",s)}
-  else{try{localStorage.setItem("fin",s)}catch(e){}}
+  try{localStorage.setItem("fin",s)}catch(e){}
+  if(inTg&&tg.CloudStorage&&tg.CloudStorage.setItem){try{tg.CloudStorage.setItem("fin",s)}catch(e){}}
 }
 
 /* ===== Даты ===== */
