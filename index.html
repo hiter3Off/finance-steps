@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Финансы по шагам</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --bg:var(--tg-theme-bg-color,#f3f5f7);
+  --card:var(--tg-theme-secondary-bg-color,#ffffff);
+  --text:var(--tg-theme-text-color,#1b212b);
+  --hint:var(--tg-theme-hint-color,#6b7686);
+  --accent:#d99a00;
+  --accent-ink:#1b1400;
+  --ok:#1f9d55;
+  --bad:#d64545;
+  --line:rgba(127,135,150,.25);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:var(--tg-theme-bg-color,#151a21);--card:var(--tg-theme-secondary-bg-color,#1e2530);--text:var(--tg-theme-text-color,#eef1f5);--hint:var(--tg-theme-hint-color,#93a0b2)}
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px;line-height:1.25}
+h2{font-size:20px;margin:0 0 2px;line-height:1.25}
+p{margin:0 0 12px}
+.hint{color:var(--hint);font-size:14px}
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px}
+.stats{display:flex;gap:10px;margin-bottom:12px}
+.stat{flex:1;background:var(--card);border-radius:14px;padding:12px}
+.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.pct{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:6px;transition:width .4s}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:14px 16px;width:100%;margin-top:8px;color:var(--text);background:var(--card);text-align:left}
+button.main{background:var(--accent);color:var(--accent-ink);font-weight:600;text-align:center}
+button.sec{border:1px solid var(--line);background:transparent;text-align:center}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:disabled{cursor:default}
+.term{font-size:13px;color:var(--hint);margin-bottom:6px}
+.tape{font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin:12px 0;white-space:pre-wrap}
+.opt{border:2px solid transparent}
+.opt.ok{border-color:var(--ok)}
+.opt.bad{border-color:var(--bad)}
+.fb{padding:12px 14px;border-radius:12px;margin-top:12px;font-size:15px}
+.fb.ok{background:rgba(31,157,85,.15)}
+.fb.bad{background:rgba(214,69,69,.15)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.back{background:none;width:auto;padding:6px 0;margin:0;color:var(--hint)}
+.dots{display:flex;gap:6px}
+.dots span{width:22px;height:6px;border-radius:3px;background:var(--line)}
+.dots span.on{background:var(--accent)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ===== УРОКИ: добавляй новые сюда ===== */
+var LESSONS=[
+{id:"gross-margin",en:"Gross margin",ru:"Валовая маржа",
+ def:"Доля выручки, которая остаётся после себестоимости товара.",
+ tape:"Пачка чипсов: цена магазину 10 000 сум, себестоимость 6 500 сум.\nВаловая прибыль = 10 000 − 6 500 = 3 500 сум\nВаловая маржа   = 3 500 / 10 000 = 35%",
+ qs:[
+ {id:"gm1",q:"Цена 10 000 сум, себестоимость 7 000 сум. Какая валовая маржа?",o:["25%","30%","35%","70%"],a:1,why:"(10 000 − 7 000) / 10 000 = 30%."},
+ {id:"gm2",q:"Цена 12 000 сум, себестоимость 9 000 сум. Сколько валовой прибыли с одной пачки?",o:["2 000 сум","3 000 сум","4 000 сум","21 000 сум"],a:1,why:"12 000 − 9 000 = 3 000 сум."},
+ {id:"gm3",q:"Себестоимость выросла, цена осталась прежней. Что будет с валовой маржой?",o:["Вырастет","Не изменится","Снизится"],a:2,why:"Прибыль с пачки уменьшается, а выручка прежняя, поэтому доля падает."}
+ ]},
+{id:"liquidity",en:"Liquidity",ru:"Ликвидность",
+ def:"Насколько быстро актив можно превратить в деньги без потери цены.",
+ tape:"Деньги на счёте: 10 млн сум → доступны сразу.\nСклад чипсов на 200 млн сум → сначала нужно продать.\nВывод: деньги ликвиднее склада.",
+ qs:[
+ {id:"lq1",q:"Что ликвиднее?",o:["Склад с товаром","Деньги на счёте","Оборудование"],a:1,why:"Деньги уже деньги, их не нужно продавать."},
+ {id:"lq2",q:"Как по-английски «ликвидность»?",o:["Liability","Liquidity","Equity","Margin"],a:1,why:"Liquidity. Не путай с Liability, это обязательство."},
+ {id:"lq3",q:"Через неделю нужно заплатить поставщику 50 млн сум. На счёте 10 млн, на складе товара на 200 млн. В чём проблема?",o:["Слишком много денег","Нехватка ликвидности","Низкая маржа"],a:1,why:"Активов много, но быстро в деньги они не превращаются."}
+ ]}
+];
+var STEPS=[1,3,7];
+var tg=window.Telegram&&Telegram.WebApp;
+if(tg){tg.ready();tg.expand()}
+var S={done:[],points:0,streak:0,lastDay:"",mistakes:{}};
+var $=function(i){return document.getElementById(i)};
+
+/* ===== Хранилище: Telegram CloudStorage, запасной вариант localStorage ===== */
+function load(cb){
+  function fin(raw){try{if(raw){var d=JSON.parse(raw);for(var k in S)if(d[k]!==undefined)S[k]=d[k]}}catch(e){}cb()}
+  if(tg&&tg.CloudStorage&&tg.CloudStorage.getItem){
+    tg.CloudStorage.getItem("fin",function(err,v){fin(err?null:v)});
+  }else{var v=null;try{v=localStorage.getItem("fin")}catch(e){}fin(v)}
+}
+function save(){
+  var s=JSON.stringify(S);
+  if(tg&&tg.CloudStorage&&tg.CloudStorage.setItem){tg.CloudStorage.setItem("fin",s)}
+  else{try{localStorage.setItem("fin",s)}catch(e){}}
+}
+
+/* ===== Даты ===== */
+function day(off){var d=new Date();d.setDate(d.getDate()+(off||0));
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function touchStreak(){
+  var t=day(0);if(S.lastDay===t)return;
+  S.streak=(S.lastDay===day(-1))?S.streak+1:1;S.lastDay=t;
+}
+function liveStreak(){return(S.lastDay===day(0)||S.lastDay===day(-1))?S.streak:0}
+
+/* ===== Вопросы ===== */
+function findQ(id){
+  for(var i=0;i<LESSONS.length;i++)for(var j=0;j<LESSONS[i].qs.length;j++)
+    if(LESSONS[i].qs[j].id===id)return LESSONS[i].qs[j];
+}
+function dueIds(){var t=day(0);return Object.keys(S.mistakes).filter(function(id){return S.mistakes[id].due<=t&&findQ(id)})}
+function nextLesson(){for(var i=0;i<LESSONS.length;i++)if(S.done.indexOf(LESSONS[i].id)<0)return LESSONS[i]}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function haptic(t){if(tg&&tg.HapticFeedback)tg.HapticFeedback.notificationOccurred(t)}
+
+/* ===== Экраны ===== */
+function home(){
+  var pct=Math.round(S.done.length/LESSONS.length*100),nl=nextLesson(),due=dueIds().length;
+  var h='<h1>Финансы по шагам</h1><p class="hint">Урок, пример, вопросы. Ошибки возвращаются через 1, 3 и 7 дней.</p>';
+  h+='<div class="card"><div class="hint">Прогресс курса</div><div class="pct">'+pct+'%</div><div class="bar"><i style="width:'+pct+'%"></i></div>';
+  h+='<p class="hint" style="margin:10px 0 0">Пройдено уроков: '+S.done.length+' из '+LESSONS.length+'</p></div>';
+  h+='<div class="stats"><div class="stat"><b>'+S.points+'</b><span class="hint">очки</span></div><div class="stat"><b>'+liveStreak()+'</b><span class="hint">дней подряд</span></div></div>';
+  if(nl)h+='<button class="main" id="go">Урок: '+esc(nl.en)+' ('+esc(nl.ru)+')</button>';
+  else h+='<div class="card">Все уроки пройдены. Новые уроки появятся скоро.</div>';
+  if(due)h+='<button class="sec" id="rev">Повторить ошибки: '+due+'</button>';
+  else h+='<p class="hint" style="text-align:center;margin-top:12px">Сегодня повторять нечего.</p>';
+  $("app").innerHTML=h;
+  if(nl)$("go").onclick=function(){lesson(nl)};
+  if(due)$("rev").onclick=function(){quiz(dueIds().map(findQ),null)};
+}
+function lesson(L){
+  var h='<div class="top"><button class="back" id="bk">← Назад</button></div>';
+  h+='<div class="card"><div class="term">Термин урока</div><h2>'+esc(L.en)+'</h2><p class="hint">'+esc(L.ru)+'</p>';
+  h+='<p>'+esc(L.def)+'</p><div class="hint">Пример</div><div class="tape">'+esc(L.tape)+'</div></div>';
+  h+='<button class="main" id="st">Перейти к вопросам</button>';
+  $("app").innerHTML=h;
+  $("bk").onclick=home;$("st").onclick=function(){quiz(L.qs.slice(),L)};
+}
+function quiz(qs,L){
+  var i=0,right=0;
+  function show(){
+    var q=qs[i],dots="";
+    for(var k=0;k<qs.length;k++)dots+='<span class="'+(k<=i?"on":"")+'"></span>';
+    var h='<div class="top"><button class="back" id="bk">← Выйти</button><div class="dots">'+dots+'</div></div>';
+    h+='<div class="card"><div class="term">'+(L?esc(L.en):"Повтор")+' · вопрос '+(i+1)+' из '+qs.length+'</div><h2>'+esc(q.q)+'</h2></div><div id="opts">';
+    q.o.forEach(function(t,n){h+='<button class="opt" data-n="'+n+'">'+esc(t)+'</button>'});
+    h+='</div><div id="fb"></div>';
+    $("app").innerHTML=h;$("bk").onclick=home;
+    var bs=document.querySelectorAll(".opt");
+    bs.forEach(function(b){b.onclick=function(){answer(q,+b.dataset.n,bs)}});
+  }
+  function answer(q,n,bs){
+    var ok=n===q.a;
+    bs.forEach(function(b,k){b.disabled=true;if(k===q.a)b.classList.add("ok");else if(k===n)b.classList.add("bad")});
+    var m=S.mistakes[q.id];
+    if(ok){
+      right++;S.points+=10;haptic("success");
+      if(m){m.step++;if(m.step>=STEPS.length)delete S.mistakes[q.id];else m.due=day(STEPS[m.step])}
+    }else{haptic("error");S.mistakes[q.id]={step:0,due:day(STEPS[0])}}
+    touchStreak();save();
+    var last=i===qs.length-1;
+    $("fb").innerHTML='<div class="fb '+(ok?"ok":"bad")+'"><b>'+(ok?"Верно. +10 очков":"Неверно")+'.</b> '+esc(q.why)+'</div><button class="main" id="nx">'+(last?"Завершить":"Дальше")+'</button>';
+    $("nx").onclick=function(){if(last)finish();else{i++;show()}};
+  }
+  function finish(){
+    if(L&&S.done.indexOf(L.id)<0){S.done.push(L.id);S.points+=20}
+    touchStreak();save();
+    var h='<div class="card"><h2>Готово</h2><p>Правильных ответов: <b>'+right+' из '+qs.length+'</b>.</p>';
+    if(L)h+='<p>Урок пройден, +20 очков. Прогресс курса: '+Math.round(S.done.length/LESSONS.length*100)+'%.</p>';
+    var bad=qs.length-right;
+    if(bad)h+='<p class="hint">Вопросы с ошибками вернутся завтра.</p>';
+    h+='</div><button class="main" id="hm">На главный экран</button>';
+    $("app").innerHTML=h;$("hm").onclick=home;
+  }
+  if(!qs.length)return home();
+  show();
+}
+load(home);
+</script>
+</body>
+</html>
