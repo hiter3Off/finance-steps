@@ -121,7 +121,8 @@ var BASIC=[
  qs:[
  {id:"ale1a",q:"Что из этого является активом компании?",o:["Склад с готовой продукцией","Заём в банке","Долг поставщику","Налог к уплате"],a:0,why:"Склад принадлежит компании и принесёт выгоду при продаже. Остальные варианты это обязательства."},
  {id:"ale1b",q:"Активы 500 млн сум, обязательства 200 млн сум. Чему равен капитал?",o:["700 млн","300 млн","200 млн","100 млн"],a:1,why:"Капитал = Активы − Обязательства = 500 − 200 = 300 млн."},
- {id:"ale1c",q:"Какая формула верна?",o:["Активы = Обязательства + Капитал","Капитал = Активы + Обязательства","Обязательства = Активы + Капитал"],a:0,why:"Это основное балансовое уравнение: всё, что есть у компании, профинансировано долгом или деньгами владельцев."}
+ {id:"ale1c",q:"Какая формула верна?",o:["Активы = Обязательства + Капитал","Капитал = Активы + Обязательства","Обязательства = Активы + Капитал"],a:0,why:"Это основное балансовое уравнение: всё, что есть у компании, профинансировано долгом или деньгами владельцев."},
+ {id:"ale1d",q:"Владельцы внесли в компанию 100 млн сум деньгами. Как изменился баланс?",o:["Активы и обязательства выросли на 100 млн","Только активы выросли на 100 млн","Активы и капитал выросли на 100 млн","Капитал снизился на 100 млн"],a:2,why:"Деньги на счёте (актив) выросли, и столько же прибавилось к капиталу. Баланс сходится: Активы = Обязательства + Капитал."}
  ]},
 {id:"rev1",en:"Revenue and expenses",ru:"Доходы и расходы",
  def:"Выручка: сколько компания заработала от продаж. Расходы: сколько она потратила, чтобы эту выручку получить. Прибыль = Выручка − Расходы.",
@@ -129,7 +130,8 @@ var BASIC=[
  qs:[
  {id:"rev1a",q:"Выручка 40 млн сум, расходы 33 млн сум. Какая прибыль?",o:["73 млн","33 млн","7 млн","13 млн"],a:2,why:"40 − 33 = 7 млн."},
  {id:"rev1b",q:"Что из этого является расходом?",o:["Выручка от продаж","Зарплата сотрудников","Кредит, полученный от банка","Взнос владельца"],a:1,why:"Зарплата это затраты на ведение бизнеса. Кредит и взнос владельца это источники денег, а не расходы."},
- {id:"rev1c",q:"Выручка 10 млн сум, расходы 12 млн сум. Что получилось?",o:["Прибыль 2 млн","Убыток 2 млн","Прибыль 22 млн","Ноль"],a:1,why:"10 − 12 = −2 млн, это убыток."}
+ {id:"rev1c",q:"Выручка 10 млн сум, расходы 12 млн сум. Что получилось?",o:["Прибыль 2 млн","Убыток 2 млн","Прибыль 22 млн","Ноль"],a:1,why:"10 − 12 = −2 млн, это убыток."},
+ {id:"rev1d",q:"Компания купила оборудование за 30 млн сум. Это расход текущего периода?",o:["Да, 30 млн полностью списываются в расходы","Нет, это актив, расход будет проявляться постепенно через амортизацию","Да, но только половина","Нет, это обязательство"],a:1,why:"Оборудование приносит выгоду несколько лет, поэтому его стоимость учитывается как актив и списывается в расходы частями через амортизацию."}
  ]},
 {id:"prof1",en:"Gross, operating, net profit",ru:"Виды прибыли",
  def:"Валовая = выручка − себестоимость. Операционная = валовая − операционные расходы. Чистая = операционная − проценты и налог.",
@@ -137,7 +139,8 @@ var BASIC=[
  qs:[
  {id:"prof1a",q:"Выручка 100 млн, себестоимость 60 млн. Чему равна валовая прибыль?",o:["160 млн","40 млн","60 млн","100 млн"],a:1,why:"100 − 60 = 40 млн."},
  {id:"prof1b",q:"Валовая прибыль 40 млн, операционные расходы 25 млн. Чему равна операционная прибыль?",o:["65 млн","25 млн","15 млн","40 млн"],a:2,why:"40 − 25 = 15 млн."},
- {id:"prof1c",q:"Операционная прибыль 15 млн, проценты 5 млн, налог 2 млн. Чему равна чистая прибыль?",o:["8 млн","10 млн","13 млн","22 млн"],a:0,why:"15 − 5 − 2 = 8 млн."}
+ {id:"prof1c",q:"Операционная прибыль 15 млн, проценты 5 млн, налог 2 млн. Чему равна чистая прибыль?",o:["8 млн","10 млн","13 млн","22 млн"],a:0,why:"15 − 5 − 2 = 8 млн."},
+ {id:"prof1d",q:"Компания A: валовая маржа 40%, операционные расходы 35% выручки. Компания B: валовая маржа 30%, операционные расходы 15% выручки. У какой выше операционная маржа?",o:["У A (40% − 35% = 5%)","У B (30% − 15% = 15%)","Одинаковая","Нельзя определить"],a:1,why:"Операционная маржа = валовая маржа − операционные расходы в процентах выручки. У A это 5%, у B 15%. Высокая валовая маржа ещё не значит эффективный бизнес."}
  ]},
 {id:"gross-margin",en:"Gross margin",ru:"Валовая маржа",
  def:"Доля выручки, которая остаётся после себестоимости товара.",
@@ -154,6 +157,51 @@ var BASIC=[
  {id:"lq1",q:"Что ликвиднее?",o:["Склад с товаром","Деньги на счёте","Оборудование"],a:1,why:"Деньги уже деньги, их не нужно продавать."},
  {id:"lq2",q:"Как по-английски «ликвидность»?",o:["Liability","Liquidity","Equity","Margin"],a:1,why:"Liquidity. Не путай с Liability, это обязательство."},
  {id:"lq3",q:"Через неделю нужно заплатить поставщику 50 млн сум. На счёте 10 млн, на складе товара на 200 млн. В чём проблема?",o:["Слишком много денег","Нехватка ликвидности","Низкая маржа"],a:1,why:"Активов много, но быстро в деньги они не превращаются."}
+ ]},
+{id:"bal1",en:"Balance sheet",ru:"Баланс: как читать",
+ def:"Баланс показывает на дату, чем владеет компания и за счёт чего. Активы делят на оборотные (деньги, дебиторка, запасы: оборачиваются в течение года) и внеоборотные. Обязательства делят на краткосрочные (до 12 месяцев) и долгосрочные.",
+ tape:"Оборотные активы             150 млн\n  деньги 20, дебиторка 50, запасы 80\nВнеоборотные активы          250 млн\nКраткосрочные обязательства  100 млн\nДолгосрочные обязательства   120 млн\nКапитал                      180 млн\n\nТекущая ликвидность = 150 / 100 = 1,5",
+ qs:[
+ {id:"bal1a",q:"Что из этого относится к оборотным активам?",o:["Здание склада","Дебиторская задолженность","Долгосрочный кредит","Нераспределённая прибыль"],a:1,why:"Дебиторка превратится в деньги в течение года. Здание это внеоборотный актив, кредит это обязательство, прибыль это капитал."},
+ {id:"bal1b",q:"Оборотные активы 150 млн сум, краткосрочные обязательства 100 млн сум. Что показывает коэффициент 1,5?",o:["Компания получает 1,5 сума прибыли с каждого сума выручки","Долг превышает активы в 1,5 раза","На 1 сум краткосрочного долга приходится 1,5 сума оборотных активов","Капитал в 1,5 раза больше активов"],a:2,why:"Это коэффициент текущей ликвидности: оборотные активы / краткосрочные обязательства. Чем выше, тем легче платить по ближайшим долгам."},
+ {id:"bal1c",q:"Компания взяла долгосрочный кредит и положила деньги на счёт. Что произойдёт с балансом?",o:["Вырастет капитал","Активы вырастут, обязательства снизятся","Активы и обязательства вырастут на одну сумму, капитал не изменится","Ничего не изменится"],a:2,why:"Деньги (актив) выросли, и появилось новое обязательство на ту же сумму. Капитал не затронут."},
+ {id:"bal1d",q:"Где в балансе показывается нераспределённая прибыль прошлых лет?",o:["В активах","В обязательствах","В капитале"],a:2,why:"Накопленная прибыль принадлежит владельцам, поэтому входит в капитал."}
+ ]},
+{id:"cash1",en:"Cash vs profit",ru:"Деньги и прибыль",
+ def:"Прибыль считается по методу начисления: выручка признаётся при отгрузке, расходы при возникновении, независимо от движения денег. Поэтому прибыль и деньги почти всегда расходятся.",
+ tape:"Декабрь: продали товар на 50 млн в кредит (оплата в январе).\nРасходы декабря: 30 млн, оплачены сразу.\nПрибыль декабря  = 50 − 30 = +20 млн\nДвижение денег   =  0 − 30 = −30 млн",
+ qs:[
+ {id:"cash1a",q:"Товар отгружен в декабре, оплата придёт в январе. Что происходит в декабре?",o:["Выручка признаётся только в январе","Деньги поступают сразу","Выручка и прибыль признаются, деньги не поступают, растёт дебиторская задолженность","Растут обязательства"],a:2,why:"По методу начисления выручка признаётся при отгрузке. Право на оплату фиксируется как дебиторская задолженность."},
+ {id:"cash1b",q:"Компания купила товар на склад за 20 млн сум и сразу оплатила. Как это повлияет на прибыль и деньги в этом месяце?",o:["Прибыль и деньги снизятся на 20 млн","Прибыль не изменится, деньги снизятся на 20 млн","Прибыль снизится, деньги не изменятся","Ничего не изменится"],a:1,why:"Запас это актив, расход (себестоимость) появится при продаже. Деньги ушли сразу."},
+ {id:"cash1c",q:"Почему прибыльная компания может остаться без денег?",o:["Прибыль и деньги не связаны вообще","Деньги заморожены в дебиторке и запасах","Прибыль всегда меньше денег","Налоги списываются раньше выручки"],a:1,why:"Рост продаж в кредит и запасы забирают деньги, хотя прибыль в отчёте растёт. Поэтому отдельно смотрят отчёт о движении денежных средств."},
+ {id:"cash1d",q:"Какой отчёт показывает реальные поступления и платежи за период?",o:["Statement of financial position","Statement of cash flows","Statement of changes in equity"],a:1,why:"Отчёт о движении денежных средств (cash flow) показывает фактическое движение денег, в отличие от отчёта о прибыли."}
+ ]},
+{id:"de1",en:"Double entry",ru:"Двойная запись",
+ def:"Каждая операция записывается минимум на двух счетах: сумма дебета всегда равна сумме кредита. Дебет увеличивает активы и расходы, кредит увеличивает обязательства, капитал и доходы.",
+ tape:"Купили товар у поставщика в долг на 10 млн:\n  Дт Запасы                        10 млн\n  Кт Кредиторская задолженность    10 млн\n\nОплатили поставщику со счёта:\n  Дт Кредиторская задолженность    10 млн\n  Кт Деньги                        10 млн",
+ qs:[
+ {id:"de1a",q:"Купили товар у поставщика в долг на 10 млн сум. Какая проводка?",o:["Дт Кредиторская задолженность, Кт Запасы","Дт Запасы, Кт Кредиторская задолженность","Дт Деньги, Кт Запасы","Дт Запасы, Кт Деньги"],a:1,why:"Запасы (актив) увеличились: дебет. Появился долг поставщику (обязательство): кредит."},
+ {id:"de1b",q:"Что делает дебет со счётом актива?",o:["Уменьшает","Не меняет","Увеличивает"],a:2,why:"Для активов и расходов дебет увеличивает, кредит уменьшает. Для обязательств, капитала и доходов наоборот."},
+ {id:"de1c",q:"Оплатили поставщику 10 млн сум с расчётного счёта. Какая проводка?",o:["Дт Деньги, Кт Кредиторская задолженность","Дт Кредиторская задолженность, Кт Деньги","Дт Запасы, Кт Деньги","Дт Расходы, Кт Деньги"],a:1,why:"Долг уменьшается: дебет кредиторской задолженности. Деньги уменьшаются: кредит денег."},
+ {id:"de1d",q:"Продали товар покупателю в кредит на 8 млн сум. Какая проводка по выручке?",o:["Дт Выручка, Кт Дебиторская задолженность","Дт Деньги, Кт Выручка","Дт Дебиторская задолженность, Кт Выручка","Дт Запасы, Кт Выручка"],a:2,why:"Появилось право получить оплату (актив): дебет. Выручка (доход) увеличилась: кредит. Себестоимость списывается отдельной проводкой."}
+ ]},
+{id:"dep1",en:"Depreciation",ru:"Амортизация",
+ def:"Амортизация распределяет стоимость основного средства на весь срок его использования. Это неденежный расход: он снижает прибыль, но не уменьшает деньги в момент начисления.",
+ tape:"Оборудование 60 млн сум, срок 5 лет, остаточная стоимость 0.\nАмортизация в год = 60 / 5 = 12 млн\n  Дт Расход на амортизацию         12 млн\n  Кт Накопленная амортизация       12 млн",
+ qs:[
+ {id:"dep1a",q:"Как годовая амортизация 12 млн сум влияет на прибыль и деньги?",o:["Прибыль и деньги снижаются на 12 млн","Деньги снижаются, прибыль не меняется","Прибыль снижается на 12 млн, деньги не меняются","Ни прибыль, ни деньги не меняются"],a:2,why:"Амортизация это расход в отчёте о прибыли, но денег за него не платят: они были потрачены при покупке."},
+ {id:"dep1b",q:"Что происходит с балансовой стоимостью оборудования каждый год?",o:["Увеличивается","Не меняется","Уменьшается на сумму амортизации","Равна рыночной цене"],a:2,why:"Балансовая стоимость = первоначальная стоимость − накопленная амортизация."},
+ {id:"dep1c",q:"Почему при расчёте денежного потока амортизацию добавляют к прибыли?",o:["Она увеличивает деньги","Это налог","Она уменьшила прибыль, но не деньги","Так проще считать"],a:2,why:"Прибыль занижена на неденежный расход. Чтобы получить деньги, его возвращают обратно."},
+ {id:"dep1d",q:"Оборудование 60 млн сум, срок 5 лет, остаточная стоимость 10 млн. Какая годовая линейная амортизация?",o:["12 млн","10 млн","11 млн","14 млн"],a:1,why:"(60 − 10) / 5 = 10 млн. Амортизируется стоимость за вычетом остаточной."}
+ ]},
+{id:"wc1",en:"Working capital",ru:"Оборотный капитал",
+ def:"Оборотный капитал = оборотные активы − краткосрочные обязательства. Это деньги, которые заморожены в цикле: запасы → дебиторка → деньги. Чем быстрее цикл, тем меньше капитала нужно бизнесу.",
+ tape:"Запасы 40 + дебиторка 30 + деньги 10 = оборотные активы 80\nКредиторская задолженность 50 = краткосрочные обязательства\nОборотный капитал = 80 − 50 = 30 млн сум",
+ qs:[
+ {id:"wc1a",q:"Что означает отрицательный оборотный капитал?",o:["Компания убыточна","Краткосрочные обязательства превышают оборотные активы: возможна нехватка ликвидности","Компания не имеет долгов","Активы превышают капитал"],a:1,why:"Это сигнал риска, хотя в рознице бывает нормой: товар продаётся быстрее, чем нужно платить поставщикам."},
+ {id:"wc1b",q:"Продажи быстро растут. Что обычно происходит с потребностью в оборотном капитале?",o:["Снижается","Растёт: нужно больше запасов и дебиторки","Не меняется","Исчезает"],a:1,why:"Больше продаж требует больше запасов и больше денег, замороженных в кредите покупателям. Быстрорастущие компании часто испытывают нехватку денег."},
+ {id:"wc1c",q:"Договорились с поставщиком об оплате через 30 дней вместо предоплаты. Как это повлияет на оборотный капитал?",o:["Потребность вырастет","Не повлияет","Потребность снизится, деньги остаются в компании дольше","Вырастут запасы"],a:2,why:"Кредиторская задолженность финансирует часть запасов, поэтому собственных денег в обороте нужно меньше."},
+ {id:"wc1d",q:"Как быстрее всего высвободить деньги из оборотного капитала?",o:["Купить больше запасов","Увеличить срок оплаты покупателям","Сократить срок оплаты покупателями и ускорить оборот запасов","Заплатить поставщикам заранее"],a:2,why:"Деньги заморожены в запасах и дебиторке. Чем быстрее запас продаётся и покупатель платит, тем быстрее деньги возвращаются."}
  ]}
 ];
 var DIP=[
@@ -210,7 +258,12 @@ var UZ={
 "ias2":{ru:"Zaxiralar",def:"Zaxiralar ikki qiymatdan kichigi bo‘yicha baholanadi: tannarx yoki sof sotish qiymati (NRV). NRV = sotish narxi minus sotish xarajatlari.",tape:"Chips qadoqi: tannarxi 6 500 so‘m.\nNarx 6 000 ga tushdi, sotish xarajatlari 500.\nNRV = 6 000 − 500 = 5 500\n5 500 < 6 500 → zaxira 5 500 bo‘yicha ko‘rsatiladi (qadoqqa 1 000 zarar)"},
 "ias16":{ru:"Asosiy vositalar",def:"Asosiy vosita dastlabki qiymat bo‘yicha tan olinadi, keyin amortizatsiya qilinadi. To‘g‘ri chiziqli usul: (qiymat − tugatish qiymati) / foydali xizmat muddati.",tape:"Qadoqlash liniyasi: 120 mln so‘m, tugatish qiymati 20 mln, muddati 5 yil.\nYillik amortizatsiya = (120 − 20) / 5 = 20 mln\n2 yildan keyingi balans qiymati = 120 − 2 × 20 = 80 mln"},
 "ias36":{ru:"Aktivlar qadrsizlanishi",def:"Balans qiymati qoplanadigan summadan yuqori bo‘lganda qadrsizlanish zarari yuzaga keladi. Qoplanadigan summa = sotish xarajatlari chegirilgan adolatli qiymat (FVLCD) va foydalanish qiymati (VIU) dan kattasi.",tape:"Balans qiymati 80 mln.\nFVLCD = 55 mln, VIU = 62 mln\nQoplanadigan summa = kattasi = 62 mln\nQadrsizlanish zarari = 80 − 62 = 18 mln"},
-"ifrs15":{ru:"Tushum",def:"Tovar yoki xizmat ustidan nazorat xaridorga o‘tganda, kompaniya olishga haqli summada tushum tan olinadi. 5 bosqichli model: shartnoma, majburiyatlar, bitim narxi, narxni taqsimlash, tan olish.",tape:"Shartnoma: 1 000 qadoq 10 000 so‘mdan = 10 mln.\nHajm uchun chegirma 5% → bitim narxi = 10 mln × 0,95 = 9,5 mln.\n9,5 mln tushum tovar do‘konga topshirilganda tan olinadi."}
+"ifrs15":{ru:"Tushum",def:"Tovar yoki xizmat ustidan nazorat xaridorga o‘tganda, kompaniya olishga haqli summada tushum tan olinadi. 5 bosqichli model: shartnoma, majburiyatlar, bitim narxi, narxni taqsimlash, tan olish.",tape:"Shartnoma: 1 000 qadoq 10 000 so‘mdan = 10 mln.\nHajm uchun chegirma 5% → bitim narxi = 10 mln × 0,95 = 9,5 mln.\n9,5 mln tushum tovar do‘konga topshirilganda tan olinadi."},
+"bal1":{ru:"Balans: qanday o‘qiladi",def:"Balans ma’lum sanada kompaniya nimaga egaligini va bu nima hisobiga ekanini ko‘rsatadi. Aktivlar aylanma (pul, debitorlik, zaxiralar: bir yil ichida aylanadi) va aylanmaydigan turlarga bo‘linadi. Majburiyatlar qisqa muddatli (12 oygacha) va uzoq muddatli bo‘ladi.",tape:"Aylanma aktivlar              150 mln\n  pul 20, debitorlik 50, zaxiralar 80\nAylanmaydigan aktivlar        250 mln\nQisqa muddatli majburiyatlar  100 mln\nUzoq muddatli majburiyatlar   120 mln\nKapital                       180 mln\n\nJoriy likvidlik = 150 / 100 = 1,5"},
+"cash1":{ru:"Pul va foyda",def:"Foyda hisoblash usuli bo‘yicha aniqlanadi: tushum jo‘natilganda, xarajat paydo bo‘lganda tan olinadi, pul harakatidan qat’i nazar. Shuning uchun foyda va pul deyarli doim farq qiladi.",tape:"Dekabr: tovar 50 mln so‘mga nasiyaga sotildi (to‘lov yanvarda).\nDekabr xarajatlari: 30 mln, darhol to‘langan.\nDekabr foydasi  = 50 − 30 = +20 mln\nPul harakati    =  0 − 30 = −30 mln"},
+"de1":{ru:"Ikkiyoqlama yozuv",def:"Har bir operatsiya kamida ikkita schyotda yoziladi: debet summasi doim kredit summasiga teng. Debet aktivlar va xarajatlarni oshiradi, kredit majburiyatlar, kapital va daromadlarni oshiradi.",tape:"Yetkazib beruvchidan 10 mlnlik tovar qarzga olindi:\n  Dt Zaxiralar                   10 mln\n  Kt Kreditorlik qarzi           10 mln\n\nYetkazib beruvchiga hisobdan to‘landi:\n  Dt Kreditorlik qarzi           10 mln\n  Kt Pul                         10 mln"},
+"dep1":{ru:"Amortizatsiya",def:"Amortizatsiya asosiy vosita qiymatini uning butun foydalanish muddatiga taqsimlaydi. Bu pulsiz xarajat: foydani kamaytiradi, lekin hisoblangan paytda pulni kamaytirmaydi.",tape:"Uskuna 60 mln so‘m, muddati 5 yil, qoldiq qiymati 0.\nYillik amortizatsiya = 60 / 5 = 12 mln\n  Dt Amortizatsiya xarajati        12 mln\n  Kt Yig‘ilgan amortizatsiya       12 mln"},
+"wc1":{ru:"Aylanma kapital",def:"Aylanma kapital = aylanma aktivlar − qisqa muddatli majburiyatlar. Bu aylanishda qotib qolgan pul: zaxiralar → debitorlik → pul. Aylanish qanchalik tez bo‘lsa, biznesga shunchalik kam kapital kerak.",tape:"Zaxiralar 40 + debitorlik 30 + pul 10 = aylanma aktivlar 80\nKreditorlik qarzi 50 = qisqa muddatli majburiyatlar\nAylanma kapital = 80 − 50 = 30 mln so‘m"}
 };
 var UZQ={
 "ale1a":{q:"Quyidagilardan qaysi biri kompaniyaning aktividir?",o:["Tayyor mahsulot ombori","Bankdan olingan qarz","Yetkazib beruvchiga qarz","To‘lanishi kerak bo‘lgan soliq"],why:"Ombor kompaniyaga tegishli va sotilganda foyda keltiradi. Qolgan variantlar majburiyatlardir."},
@@ -242,7 +295,30 @@ var UZQ={
 "ias36c":{q:"Balans qiymati 50 mln, qoplanadigan summa 60 mln. Qancha zarar tan olinadi?",o:["10 mln","Manfiy zarar 10 mln","Zarar tan olinmaydi"],why:"Qoplanadigan summa balans qiymatidan yuqori, demak qadrsizlanish yo‘q."},
 "ifrs15a":{q:"IFRS 15 bo‘yicha tushumni tan olish modelida nechta bosqich bor?",why:"Besh bosqich: shartnoma, bajarilishi lozim majburiyatlar, bitim narxi, narxni taqsimlash, tushumni tan olish."},
 "ifrs15b":{q:"2 000 qadoq 10 000 so‘mdan 10% chegirma bilan sotildi. Bitim narxi nimaga teng?",o:["20 mln","18 mln","2 mln","22 mln"],why:"20 mln × (1 − 0,10) = 18 mln."},
-"ifrs15c":{q:"Kompaniya tushumni qachon tan oladi?",o:["Shartnoma imzolanganda","To‘lov olinganda","Nazorat xaridorga o‘tganda"],why:"Majburiyat bajarilganda, ya’ni nazorat xaridorga o‘tganda tan olinadi, to‘lov vaqtidan qat’i nazar."}
+"ifrs15c":{q:"Kompaniya tushumni qachon tan oladi?",o:["Shartnoma imzolanganda","To‘lov olinganda","Nazorat xaridorga o‘tganda"],why:"Majburiyat bajarilganda, ya’ni nazorat xaridorga o‘tganda tan olinadi, to‘lov vaqtidan qat’i nazar."},
+"ale1d":{q:"Egalar kompaniyaga 100 mln so‘m pul kiritdi. Balans qanday o‘zgardi?",o:["Aktivlar va majburiyatlar 100 mlnga oshdi","Faqat aktivlar 100 mlnga oshdi","Aktivlar va kapital 100 mlnga oshdi","Kapital 100 mlnga kamaydi"],why:"Hisobdagi pul (aktiv) oshdi va kapital ham shuncha oshdi. Balans tenglashadi: Aktivlar = Majburiyatlar + Kapital."},
+"rev1d":{q:"Kompaniya 30 mln so‘mga uskuna sotib oldi. Bu joriy davr xarajatimi?",o:["Ha, 30 mln to‘liq xarajatga chiqariladi","Yo‘q, bu aktiv, xarajat amortizatsiya orqali asta-sekin paydo bo‘ladi","Ha, lekin faqat yarmi","Yo‘q, bu majburiyat"],why:"Uskuna bir necha yil foyda keltiradi, shuning uchun uning qiymati aktiv sifatida hisobga olinadi va amortizatsiya orqali qismlarga bo‘lib xarajatga chiqariladi."},
+"prof1d":{q:"A kompaniya: yalpi marja 40%, operatsion xarajatlar tushumning 35%. B kompaniya: yalpi marja 30%, operatsion xarajatlar tushumning 15%. Qaysi birida operatsion marja yuqori?",o:["A da (40% − 35% = 5%)","B da (30% − 15% = 15%)","Bir xil","Aniqlab bo‘lmaydi"],why:"Operatsion marja = yalpi marja − operatsion xarajatlar (tushumga nisbatan foizda). A da 5%, B da 15%. Yuqori yalpi marja hali samarali biznes degani emas."},
+"bal1a":{q:"Quyidagilardan qaysi biri aylanma aktivlarga kiradi?",o:["Ombor binosi","Debitorlik qarzi","Uzoq muddatli kredit","Taqsimlanmagan foyda"],why:"Debitorlik qarzi bir yil ichida pulga aylanadi. Bino aylanmaydigan aktiv, kredit majburiyat, foyda esa kapital."},
+"bal1b":{q:"Aylanma aktivlar 150 mln so‘m, qisqa muddatli majburiyatlar 100 mln so‘m. 1,5 koeffitsiyenti nimani ko‘rsatadi?",o:["Har 1 so‘m tushumdan 1,5 so‘m foyda olinadi","Qarz aktivlardan 1,5 baravar ko‘p","1 so‘m qisqa muddatli qarzga 1,5 so‘m aylanma aktiv to‘g‘ri keladi","Kapital aktivlardan 1,5 baravar ko‘p"],why:"Bu joriy likvidlik koeffitsiyenti: aylanma aktivlar / qisqa muddatli majburiyatlar. U qanchalik yuqori bo‘lsa, yaqin muddatli qarzlarni to‘lash shunchalik oson."},
+"bal1c":{q:"Kompaniya uzoq muddatli kredit olib, pulni hisobga qo‘ydi. Balans nima bo‘ladi?",o:["Kapital oshadi","Aktivlar oshadi, majburiyatlar kamayadi","Aktivlar va majburiyatlar bir xil summaga oshadi, kapital o‘zgarmaydi","Hech narsa o‘zgarmaydi"],why:"Pul (aktiv) oshdi va shu summada yangi majburiyat paydo bo‘ldi. Kapitalga ta’sir yo‘q."},
+"bal1d":{q:"O‘tgan yillarning taqsimlanmagan foydasi balansda qayerda ko‘rsatiladi?",o:["Aktivlarda","Majburiyatlarda","Kapitalda"],why:"Jamg‘arilgan foyda egalarga tegishli, shuning uchun kapitalga kiradi."},
+"cash1a":{q:"Tovar dekabrda jo‘natildi, to‘lov yanvarda keladi. Dekabrda nima bo‘ladi?",o:["Tushum faqat yanvarda tan olinadi","Pul darhol keladi","Tushum va foyda tan olinadi, pul kelmaydi, debitorlik qarzi o‘sadi","Majburiyatlar o‘sadi"],why:"Hisoblash usuli bo‘yicha tushum jo‘natilganda tan olinadi. To‘lov olish huquqi debitorlik qarzi sifatida qayd etiladi."},
+"cash1b":{q:"Kompaniya omborga 20 mln so‘mlik tovar sotib olib, darhol to‘ladi. Bu shu oydagi foyda va pulga qanday ta’sir qiladi?",o:["Foyda va pul 20 mlnga kamayadi","Foyda o‘zgarmaydi, pul 20 mlnga kamayadi","Foyda kamayadi, pul o‘zgarmaydi","Hech narsa o‘zgarmaydi"],why:"Zaxira aktiv, xarajat (tannarx) sotilganda paydo bo‘ladi. Pul esa darhol chiqib ketdi."},
+"cash1c":{q:"Nega foydali kompaniya pulsiz qolishi mumkin?",o:["Foyda va pul umuman bog‘liq emas","Pul debitorlik va zaxiralarda qotib qolgan","Foyda doim puldan kam","Soliqlar tushumdan oldin yechiladi"],why:"Nasiyaga savdo va zaxiralar o‘sishi pulni olib qo‘yadi, hisobotda foyda esa ortadi. Shuning uchun pul oqimi hisoboti alohida ko‘riladi."},
+"cash1d":{q:"Qaysi hisobot davr uchun haqiqiy pul tushumlari va to‘lovlarini ko‘rsatadi?",why:"Pul oqimi hisoboti (cash flow) foyda hisobotidan farqli ravishda pulning haqiqiy harakatini ko‘rsatadi."},
+"de1a":{q:"Yetkazib beruvchidan 10 mln so‘mlik tovar qarzga olindi. Qanday provodka?",o:["Dt Kreditorlik qarzi, Kt Zaxiralar","Dt Zaxiralar, Kt Kreditorlik qarzi","Dt Pul, Kt Zaxiralar","Dt Zaxiralar, Kt Pul"],why:"Zaxiralar (aktiv) oshdi: debet. Yetkazib beruvchiga qarz (majburiyat) paydo bo‘ldi: kredit."},
+"de1b":{q:"Debet aktiv schyotiga nima qiladi?",o:["Kamaytiradi","O‘zgartirmaydi","Oshiradi"],why:"Aktivlar va xarajatlar uchun debet oshiradi, kredit kamaytiradi. Majburiyatlar, kapital va daromadlar uchun aksincha."},
+"de1c":{q:"Yetkazib beruvchiga hisob raqamidan 10 mln so‘m to‘landi. Qanday provodka?",o:["Dt Pul, Kt Kreditorlik qarzi","Dt Kreditorlik qarzi, Kt Pul","Dt Zaxiralar, Kt Pul","Dt Xarajatlar, Kt Pul"],why:"Qarz kamayadi: kreditorlik qarzi debeti. Pul kamayadi: pul krediti."},
+"de1d":{q:"Xaridorga 8 mln so‘mlik tovar nasiyaga sotildi. Tushum bo‘yicha qanday provodka?",o:["Dt Tushum, Kt Debitorlik qarzi","Dt Pul, Kt Tushum","Dt Debitorlik qarzi, Kt Tushum","Dt Zaxiralar, Kt Tushum"],why:"To‘lov olish huquqi (aktiv) paydo bo‘ldi: debet. Tushum (daromad) oshdi: kredit. Tannarx alohida provodka bilan hisobdan chiqariladi."},
+"dep1a":{q:"Yillik 12 mln so‘m amortizatsiya foyda va pulga qanday ta’sir qiladi?",o:["Foyda va pul 12 mlnga kamayadi","Pul kamayadi, foyda o‘zgarmaydi","Foyda 12 mlnga kamayadi, pul o‘zgarmaydi","Foyda ham, pul ham o‘zgarmaydi"],why:"Amortizatsiya foyda hisobotidagi xarajat, lekin buning uchun pul to‘lanmaydi: pul sotib olishda sarflangan."},
+"dep1b":{q:"Uskunaning balans qiymatiga har yili nima bo‘ladi?",o:["Oshadi","O‘zgarmaydi","Amortizatsiya summasiga kamayadi","Bozor narxiga teng bo‘ladi"],why:"Balans qiymati = dastlabki qiymat − yig‘ilgan amortizatsiya."},
+"dep1c":{q:"Pul oqimini hisoblashda nega amortizatsiya foydaga qo‘shiladi?",o:["U pulni oshiradi","Bu soliq","U foydani kamaytirgan, pulni emas","Shunday hisoblash osonroq"],why:"Foyda pulsiz xarajat hisobiga kam ko‘rsatilgan. Pulni olish uchun uni qaytarib qo‘shishadi."},
+"dep1d":{q:"Uskuna 60 mln so‘m, muddati 5 yil, qoldiq qiymati 10 mln. Yillik to‘g‘ri chiziqli amortizatsiya qancha?",o:["12 mln","10 mln","11 mln","14 mln"],why:"(60 − 10) / 5 = 10 mln. Qoldiq qiymat chiqarib tashlangan qiymat amortizatsiya qilinadi."},
+"wc1a":{q:"Manfiy aylanma kapital nimani anglatadi?",o:["Kompaniya zarar ko‘ryapti","Qisqa muddatli majburiyatlar aylanma aktivlardan ko‘p: likvidlik yetishmasligi mumkin","Kompaniyaning qarzi yo‘q","Aktivlar kapitaldan ko‘p"],why:"Bu xavf signali, garchi chakana savdoda me’yor bo‘lishi mumkin: tovar yetkazib beruvchiga to‘lashdan tezroq sotiladi."},
+"wc1b":{q:"Savdo tez o‘syapti. Aylanma kapitalga ehtiyoj odatda nima bo‘ladi?",o:["Kamayadi","O‘sadi: ko‘proq zaxira va debitorlik kerak","O‘zgarmaydi","Yo‘qoladi"],why:"Ko‘proq savdo ko‘proq zaxira va xaridorlarga nasiyaga qotib qolgan ko‘proq pul talab qiladi. Tez o‘sayotgan kompaniyalar ko‘pincha pul yetishmasligini sezadi."},
+"wc1c":{q:"Yetkazib beruvchi bilan oldindan to‘lov o‘rniga 30 kundan keyin to‘lashga kelishildi. Bu aylanma kapitalga qanday ta’sir qiladi?",o:["Ehtiyoj oshadi","Ta’sir qilmaydi","Ehtiyoj kamayadi, pul kompaniyada uzoqroq qoladi","Zaxiralar oshadi"],why:"Kreditorlik qarzi zaxiralarning bir qismini moliyalashtiradi, shuning uchun aylanishda o‘z pulimiz kamroq kerak bo‘ladi."},
+"wc1d":{q:"Aylanma kapitaldan pulni eng tez qanday bo‘shatish mumkin?",o:["Ko‘proq zaxira sotib olish","Xaridorlarga to‘lov muddatini uzaytirish","Xaridorlar to‘lov muddatini qisqartirish va zaxiralar aylanishini tezlashtirish","Yetkazib beruvchilarga oldindan to‘lash"],why:"Pul zaxira va debitorlikda qotib qolgan. Zaxira qanchalik tez sotilsa va xaridor to‘lasa, pul shunchalik tez qaytadi."}
 };
 var UI={
 ru:{title:"Финансы по шагам",hint:"Урок, пример, вопросы. Ошибки возвращаются через 1, 3 и 7 дней.",done:"курс пройден",pts:"очки",streak:"дней подряд",rev:"К повторению",q1:"вопрос",qn:"вопр.",prog:"Программа",again:"Повторить",start:"Начать",locked:"Закрыто",all:"Все уроки пройдены. Новые уроки скоро появятся.",lesson:"Урок",ex:"Пример",toq:"К вопросам",repeat:"Повторение",qof:"вопрос {a} из {b}",ok:"Верно",bad:"Неверно",next:"Дальше",fin:"Завершить",perfect:"Без ошибок",lessonDone:"Урок завершён",repErr:"Повторение ошибок",right:"Верных ответов",of:"{a} из {b}",score:"Очки",series:"Серия",days:"{n} дн.",course:"Курс пройден",wrong:"Вопросы с ошибками вернутся завтра.",cont:"Продолжить",t_basics:"С нуля",t_dipifr:"DipIFR",back:"Назад",exit:"Выйти"},
@@ -343,7 +419,9 @@ function quiz(qs,L){
     var q=qs[i],Q=QT(q);
     var h='<div class="top"><button class="x" id="bk" aria-label="'+t('exit')+'">←</button><div class="line"><i style="width:'+Math.round(i/qs.length*100)+'%"></i></div></div>';
     h+='<div class="qn">'+(L?esc(L.en):t('repeat'))+' · '+t('qof',{a:i+1,b:qs.length})+'</div><div class="q">'+esc(Q.q)+'</div>';
-    Q.o.forEach(function(x,n){h+='<button class="opt" data-n="'+n+'"><i>'+String.fromCharCode(65+n)+'</i><span>'+esc(x)+'</span></button>'});
+    var ord=Q.o.map(function(_,k){return k});
+    for(var z=ord.length-1;z>0;z--){var r=Math.floor(Math.random()*(z+1)),tmp=ord[z];ord[z]=ord[r];ord[r]=tmp}
+    ord.forEach(function(k,pos){h+='<button class="opt" data-n="'+k+'"><i>'+String.fromCharCode(65+pos)+'</i><span>'+esc(Q.o[k])+'</span></button>'});
     h+='<div id="fb"></div>';
     $("app").innerHTML=h;$("bk").onclick=home;
     var bs=document.querySelectorAll(".opt");
@@ -351,7 +429,7 @@ function quiz(qs,L){
   }
   function answer(q,n,bs){
     var ok=n===q.a,Q=QT(q);
-    bs.forEach(function(b,k){b.disabled=true;if(k===q.a)b.classList.add("ok");else if(k===n)b.classList.add("bad")});
+    bs.forEach(function(b){var k=+b.dataset.n;b.disabled=true;if(k===q.a)b.classList.add("ok");else if(k===n)b.classList.add("bad")});
     var m=S.mistakes[q.id];
     if(ok){
       right++;haptic("success");
